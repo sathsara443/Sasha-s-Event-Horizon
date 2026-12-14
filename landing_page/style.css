@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro');
+
+.sky-stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+.stars.small {
+  width: 1px;
+  height: 1px;
+  box-shadow: 1838px 1078px #ffffff, 391px 1019px #ffffff, 389px 731px #ffffff, 740px 38px #ffffff, 1710px 293px #ffffff, 1792px 599px #ffffff, 1446px 33px #ffffff, 133px 1113px #ffffff, 1944px 166px #ffffff, 931px 763px #ffffff, 167px 825px #ffffff, 380px 424px #ffffff, 154px 569px #ffffff, 718px 152px #ffffff, 486px 854px #ffffff, 1423px 186px #ffffff, 535px 239px #ffffff, 1063px 701px #ffffff, 1934px 780px #ffffff, 899px 229px #ffffff, 1622px 446px #ffffff, 1961px 79px #ffffff, 459px 453px #ffffff, 25px 1185px #ffffff, 1278px 292px #ffffff, 328px 108px #ffffff, 679px 956px #ffffff, 1634px 577px #ffffff, 472px 1076px #ffffff, 1546px 179px #ffffff, 317px 289px #ffffff, 1950px 488px #ffffff, 34px 175px #ffffff, 386px 940px #ffffff, 849px 769px #ffffff, 1278px 856px #ffffff, 1173px 706px #ffffff, 1914px 602px #ffffff, 94px 565px #ffffff, 1386px 249px #ffffff, 506px 166px #ffffff, 161px 237px #ffffff, 682px 86px #ffffff, 562px 1116px #ffffff, 1138px 344px #ffffff, 373px 346px #ffffff, 247px 721px #ffffff, 931px 760px #ffffff, 1257px 994px #ffffff, 50px 1139px #ffffff, 1946px 433px #ffffff, 754px 1092px #ffffff, 1807px 900px #ffffff, 1080px 52px #ffffff, 1194px 702px #ffffff, 1141px 375px #ffffff, 1668px 993px #ffffff, 849px 277px #ffffff, 799px 945px #ffffff, 1179px 720px #ffffff, 1735px 559px #ffffff, 1784px 226px #ffffff, 1118px 1141px #ffffff, 1896px 1107px #ffffff, 1030px 411px #ffffff, 1882px 982px #ffffff, 1873px 957px #ffffff, 1447px 1041px #ffffff, 776px 114px #ffffff, 1255px 392px #ffffff, 738px 56px #ffffff, 803px 244px #ffffff, 1315px 133px #ffffff, 1160px 385px #ffffff, 1193px 1080px #ffffff, 1695px 125px #ffffff, 929px 457px #ffffff, 1942px 585px #ffffff, 880px 1px #ffffff, 1608px 1164px #ffffff, 61px 870px #ffffff, 806px 737px #ffffff, 1847px 1015px #ffffff, 1420px 142px #ffffff, 1426px 1172px #ffffff, 989px 641px #ffffff, 861px 81px #ffffff, 1765px 142px #ffffff, 144px 646px #ffffff, 380px 133px #ffffff, 1720px 1094px #ffffff, 844px 164px #ffffff, 253px 296px #ffffff, 1382px 876px #ffffff, 999px 529px #ffffff, 1639px 981px #ffffff, 1047px 542px #ffffff, 215px 932px #ffffff, 286px 166px #ffffff, 587px 39px #ffffff, 195px 706px #ffffff, 629px 1051px #ffffff, 1216px 1118px #ffffff, 349px 839px #ffffff, 1861px 210px #ffffff, 186px 853px #ffffff, 1472px 775px #ffffff, 1523px 174px #ffffff, 423px 1015px #ffffff, 25px 821px #ffffff, 1137px 47px #ffffff, 1138px 392px #ffffff, 31px 1014px #ffffff, 1679px 856px #ffffff, 30px 21px #ffffff, 1526px 389px #ffffff, 1316px 366px #ffffff, 466px 460px #ffffff, 695px 374px #ffffff, 899px 985px #ffffff, 1962px 1200px #ffffff, 957px 1135px #ffffff, 1595px 317px #ffffff, 730px 795px #ffffff, 1521px 1124px #ffffff, 1726px 1128px #ffffff, 1516px 815px #ffffff, 227px 1075px #ffffff, 476px 1195px #ffffff, 111px 168px #ffffff, 978px 771px #ffffff, 1907px 210px #ffffff, 1971px 1050px #ffffff, 1985px 715px #ffffff, 343px 704px #ffffff, 1640px 406px #ffffff, 532px 405px #ffffff, 368px 1113px #ffffff, 1193px 617px #ffffff, 655px 361px #ffffff, 1988px 1009px #ffffff, 1828px 921px #ffffff, 1369px 1083px #ffffff, 949px 86px #ffffff, 43px 249px #ffffff, 1677px 405px #ffffff, 530px 439px #ffffff, 848px 999px #ffffff, 1684px 758px #ffffff, 1267px 787px #ffffff, 1321px 1128px #ffffff, 441px 612px #ffffff, 1431px 54px #ffffff, 1099px 33px #ffffff, 544px 708px #ffffff, 271px 794px #ffffff, 1891px 170px #ffffff, 1888px 660px #ffffff, 1983px 939px #ffffff, 1528px 613px #ffffff, 1931px 697px #ffffff, 1432px 795px #ffffff, 338px 726px #ffffff, 621px 1083px #ffffff, 1154px 594px #ffffff, 259px 113px #ffffff, 1156px 1064px #ffffff, 523px 1084px #ffffff, 1695px 728px #ffffff, 1932px 1152px #ffffff, 717px 795px #ffffff, 681px 863px #ffffff, 1677px 848px #ffffff, 1969px 226px #ffffff, 631px 646px #ffffff, 1260px 1043px #ffffff, 1128px 1059px #ffffff, 1859px 1063px #ffffff, 1901px 217px #ffffff, 582px 345px #ffffff, 1967px 864px #ffffff, 19px 770px #ffffff, 154px 1078px #ffffff, 392px 544px #ffffff, 1054px 1192px #ffffff, 1088px 1165px #ffffff, 1809px 873px #ffffff, 1964px 308px #ffffff, 156px 1104px #ffffff, 1500px 799px #ffffff, 1453px 706px #ffffff, 519px 833px #ffffff, 1010px 311px #ffffff, 820px 365px #ffffff, 104px 431px #ffffff, 1663px 122px #ffffff, 1192px 12px #ffffff, 200px 987px #ffffff, 447px 482px #ffffff, 1337px 1147px #ffffff, 1406px 226px #ffffff, 660px 1108px #ffffff, 346px 1088px #ffffff, 1735px 670px #ffffff, 1226px 1042px #ffffff, 1274px 1186px #ffffff, 1759px 427px #ffffff, 509px 936px #ffffff, 648px 1134px #ffffff, 150px 1042px #ffffff, 924px 555px #ffffff, 1513px 695px #ffffff, 1230px 244px #ffffff, 1726px 537px #ffffff, 108px 877px #ffffff, 202px 403px #ffffff, 1458px 1062px #ffffff, 529px 767px #ffffff, 1986px 394px #ffffff, 1009px 1029px #ffffff, 910px 125px #ffffff, 94px 379px #ffffff, 32px 632px #ffffff, 823px 278px #ffffff, 233px 276px #ffffff, 1716px 1167px #ffffff, 1422px 817px #ffffff, 781px 419px #ffffff, 1077px 739px #ffffff, 784px 428px #ffffff, 503px 561px #ffffff, 1982px 578px #ffffff, 1172px 590px #ffffff, 220px 730px #ffffff, 1233px 63px #ffffff, 1930px 407px #ffffff, 1911px 310px #ffffff, 1012px 713px #ffffff, 423px 44px #ffffff, 97px 617px #ffffff, 1651px 343px #ffffff, 335px 1016px #ffffff, 1156px 635px #ffffff, 421px 775px #ffffff, 75px 455px #ffffff, 1346px 911px #ffffff, 1828px 91px #ffffff, 17px 1163px #ffffff, 1436px 1066px #ffffff, 827px 1047px #ffffff, 701px 591px #ffffff, 803px 737px #ffffff, 1240px 664px #ffffff, 1598px 500px #ffffff, 1580px 776px #ffffff, 1029px 498px #ffffff, 1322px 166px #ffffff, 128px 173px #ffffff, 1798px 574px #ffffff, 1350px 1017px #ffffff, 1850px 915px #ffffff, 1881px 935px #ffffff, 862px 195px #ffffff, 1861px 247px #ffffff, 870px 1027px #ffffff, 1038px 1107px #ffffff, 1789px 824px #ffffff, 1681px 946px #ffffff, 1244px 503px #ffffff, 1538px 1139px #ffffff, 169px 474px #ffffff, 1534px 1070px #ffffff, 933px 944px #ffffff, 1597px 1141px #ffffff, 1485px 420px #ffffff, 989px 97px #ffffff, 246px 1195px #ffffff, 34px 423px #ffffff, 25px 559px #ffffff, 523px 444px #ffffff, 410px 173px #ffffff, 321px 511px #ffffff, 717px 149px #ffffff, 342px 604px #ffffff, 620px 500px #ffffff, 1947px 422px #ffffff, 240px 104px #ffffff, 1589px 379px #ffffff, 1130px 437px #ffffff, 1826px 467px #ffffff, 1360px 1173px #ffffff, 777px 1027px #ffffff, 549px 644px #ffffff, 1795px 220px #ffffff, 1752px 251px #ffffff, 792px 882px #ffffff, 1771px 595px #ffffff, 667px 1008px #ffffff, 701px 889px #ffffff, 1353px 965px #ffffff, 1063px 608px #ffffff, 136px 642px #ffffff, 1256px 503px #ffffff, 1411px 784px #ffffff, 1798px 735px #ffffff, 615px 314px #ffffff, 1271px 499px #ffffff, 1396px 778px #ffffff, 649px 31px #ffffff, 60px 903px #ffffff, 602px 368px #ffffff, 1482px 1174px #ffffff, 1277px 871px #ffffff, 639px 774px #ffffff, 618px 694px #ffffff, 754px 988px #ffffff, 1105px 624px #ffffff, 443px 129px #ffffff, 1581px 376px #ffffff, 1366px 1145px #ffffff, 192px 195px #ffffff, 1090px 916px #ffffff, 202px 1031px #ffffff, 297px 398px #ffffff, 1325px 4px #ffffff, 123px 22px #ffffff, 1611px 1018px #ffffff, 41px 645px #ffffff, 1401px 285px #ffffff, 462px 945px #ffffff, 1268px 815px #ffffff, 776px 379px #ffffff, 1389px 813px #ffffff, 711px 755px #ffffff, 1237px 385px #ffffff, 1136px 295px #ffffff, 1555px 997px #ffffff, 513px 757px #ffffff, 1590px 204px #ffffff, 1588px 906px #ffffff, 1666px 450px #ffffff, 166px 134px #ffffff, 1703px 848px #ffffff, 1713px 299px #ffffff, 15px 550px #ffffff, 1639px 103px #ffffff, 779px 221px #ffffff, 1654px 652px #ffffff, 1036px 809px #ffffff, 1008px 1087px #ffffff;
+  animation: starPulse 3s ease-in-out infinite;
+}
+.stars.medium {
+  width: 2px;
+  height: 2px;
+  box-shadow: 717px 6px #ffffff, 1214px 915px #ffffff, 1532px 989px #ffffff, 94px 1196px #ffffff, 867px 220px #ffffff, 1623px 764px #ffffff, 72px 966px #ffffff, 37px 85px #ffffff, 843px 850px #ffffff, 1513px 958px #ffffff, 1055px 402px #ffffff, 1517px 133px #ffffff, 1409px 108px #ffffff, 1649px 203px #ffffff, 1228px 659px #ffffff, 1356px 479px #ffffff, 1417px 1044px #ffffff, 1382px 914px #ffffff, 1153px 939px #ffffff, 1761px 273px #ffffff, 496px 545px #ffffff, 438px 682px #ffffff, 1164px 1096px #ffffff, 627px 759px #ffffff, 636px 192px #ffffff, 479px 871px #ffffff, 162px 399px #ffffff, 1027px 64px #ffffff, 624px 423px #ffffff, 235px 812px #ffffff, 1000px 872px #ffffff, 1823px 751px #ffffff, 1188px 1074px #ffffff, 1644px 749px #ffffff, 1500px 462px #ffffff, 738px 1094px #ffffff, 66px 17px #ffffff, 1540px 940px #ffffff, 232px 664px #ffffff, 1585px 648px #ffffff, 1687px 405px #ffffff, 1414px 385px #ffffff, 147px 795px #ffffff, 128px 612px #ffffff, 728px 733px #ffffff, 667px 536px #ffffff, 632px 834px #ffffff, 176px 774px #ffffff, 1384px 1062px #ffffff, 1746px 835px #ffffff, 996px 1108px #ffffff, 1192px 819px #ffffff, 239px 219px #ffffff, 803px 771px #ffffff, 1945px 1129px #ffffff, 1571px 712px #ffffff, 601px 69px #ffffff, 828px 570px #ffffff, 1084px 302px #ffffff, 1783px 940px #ffffff, 1035px 552px #ffffff, 1407px 447px #ffffff, 349px 71px #ffffff, 1226px 228px #ffffff, 1382px 939px #ffffff, 753px 733px #ffffff, 1682px 856px #ffffff, 1897px 680px #ffffff, 1584px 1010px #ffffff, 486px 1175px #ffffff, 852px 453px #ffffff, 743px 961px #ffffff, 1230px 260px #ffffff, 733px 1069px #ffffff, 1117px 121px #ffffff, 860px 1011px #ffffff, 852px 537px #ffffff, 1050px 245px #ffffff, 222px 339px #ffffff, 1259px 916px #ffffff, 304px 276px #ffffff, 1937px 649px #ffffff, 1894px 935px #ffffff, 1918px 464px #ffffff, 705px 165px #ffffff, 947px 413px #ffffff, 312px 1177px #ffffff, 1791px 1166px #ffffff, 1775px 1195px #ffffff, 1592px 545px #ffffff, 43px 298px #ffffff, 422px 106px #ffffff, 978px 456px #ffffff, 468px 1032px #ffffff, 951px 770px #ffffff, 356px 748px #ffffff, 1410px 246px #ffffff, 1107px 324px #ffffff, 1947px 71px #ffffff, 1773px 181px #ffffff, 1702px 52px #ffffff, 682px 972px #ffffff, 1799px 415px #ffffff, 1169px 350px #ffffff, 447px 295px #ffffff, 1643px 393px #ffffff, 602px 812px #ffffff, 1194px 519px #ffffff, 700px 331px #ffffff, 1288px 464px #ffffff, 1535px 1144px #ffffff, 1077px 1047px #ffffff, 246px 1199px #ffffff, 858px 129px #ffffff, 1618px 589px #ffffff, 1003px 190px #ffffff, 1509px 1048px #ffffff, 1705px 373px #ffffff, 780px 828px #ffffff, 1721px 845px #ffffff, 1881px 1038px #ffffff, 20px 718px #ffffff, 1755px 1098px #ffffff, 944px 23px #ffffff, 1744px 1183px #ffffff, 711px 1147px #ffffff, 1956px 752px #ffffff, 755px 1016px #ffffff, 616px 15px #ffffff, 250px 868px #ffffff, 71px 75px #ffffff, 1118px 165px #ffffff, 1637px 687px #ffffff, 1675px 1025px #ffffff, 732px 1062px #ffffff, 1629px 230px #ffffff, 800px 716px #ffffff, 1527px 991px #ffffff, 1259px 1138px #ffffff, 898px 4px #ffffff, 1415px 302px #ffffff, 1525px 329px #ffffff, 210px 917px #ffffff, 1857px 1184px #ffffff, 1249px 180px #ffffff, 1821px 729px #ffffff, 801px 118px #ffffff, 41px 1183px #ffffff, 459px 1096px #ffffff, 1744px 455px #ffffff, 141px 625px #ffffff, 1447px 815px #ffffff, 1743px 36px #ffffff, 1867px 496px #ffffff, 195px 636px #ffffff, 605px 81px #ffffff, 1612px 42px #ffffff, 475px 12px #ffffff, 215px 61px #ffffff, 1673px 221px #ffffff, 12px 199px #ffffff, 185px 552px #ffffff, 1223px 196px #ffffff, 4px 42px #ffffff, 737px 524px #ffffff, 761px 321px #ffffff, 1440px 485px #ffffff, 1293px 994px #ffffff, 100px 807px #ffffff, 637px 377px #ffffff, 1792px 542px #ffffff, 1072px 808px #ffffff, 1291px 1008px #ffffff, 133px 881px #ffffff, 44px 438px #ffffff, 690px 931px #ffffff, 334px 314px #ffffff, 51px 674px #ffffff, 234px 366px #ffffff, 311px 1046px #ffffff;
+  animation: starPulse 5s ease-in-out infinite;
+}
+.stars.large {
+  width: 3px;
+  height: 3px;
+  box-shadow: 1060px 770px #ffffff, 410px 810px #ffffff, 643px 561px #ffffff, 365px 1119px #ffffff, 1115px 523px #ffffff, 1034px 85px #ffffff, 1425px 588px #ffffff, 738px 447px #ffffff, 1490px 143px #ffffff, 521px 351px #ffffff, 1277px 168px #ffffff, 1604px 148px #ffffff, 137px 468px #ffffff, 1146px 214px #ffffff, 18px 928px #ffffff, 1489px 1122px #ffffff, 1296px 797px #ffffff, 1015px 1099px #ffffff, 1935px 445px #ffffff, 540px 488px #ffffff, 751px 702px #ffffff, 1249px 198px #ffffff, 324px 190px #ffffff, 234px 432px #ffffff, 1492px 922px #ffffff, 290px 431px #ffffff, 1463px 119px #ffffff, 1135px 712px #ffffff, 1635px 501px #ffffff, 1245px 43px #ffffff, 256px 1151px #ffffff, 125px 798px #ffffff, 130px 591px #ffffff, 1622px 793px #ffffff, 359px 1112px #ffffff, 1660px 410px #ffffff, 82px 602px #ffffff, 1862px 1022px #ffffff, 1450px 360px #ffffff, 670px 1199px #ffffff, 1943px 209px #ffffff, 17px 403px #ffffff, 754px 812px #ffffff, 68px 672px #ffffff, 1709px 482px #ffffff, 14px 1071px #ffffff, 1421px 1144px #ffffff, 714px 759px #ffffff, 1960px 378px #ffffff, 1798px 1193px #ffffff, 367px 68px #ffffff, 724px 1042px #ffffff, 1473px 613px #ffffff, 1393px 20px #ffffff, 937px 900px #ffffff, 484px 553px #ffffff, 448px 67px #ffffff, 1920px 81px #ffffff, 1400px 727px #ffffff, 352px 153px #ffffff, 1068px 415px #ffffff, 265px 1038px #ffffff, 789px 239px #ffffff, 1444px 594px #ffffff, 810px 540px #ffffff, 1654px 144px #ffffff, 223px 394px #ffffff, 1020px 220px #ffffff, 268px 91px #ffffff, 66px 841px #ffffff;
+  animation: starPulse 7s ease-in-out infinite;
+}
+
+/* Event Horizon canvas - margin / size මෙතනින් වෙනස් කරන්න */
+.eh-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(0%, 28%) rotate(0deg) scale(1.05);
+}
+
+/* Top-right Pill Button - Desktop (Default) */
+.eh-biz-btn {
+  position: fixed;
+  top: 32px;
+  right: 8%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 20;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.15s ease;
+}
+
+.eh-biz-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Click gradient sweep layer */
+.eh-biz-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 10%,
+    rgba(255, 196, 120, 0.55) 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(130, 180, 255, 0.55) 65%,
+    transparent 90%
+  );
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Hover: සුදු පසුබිම + කළු අකුරු */
+.eh-biz-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Click / Active: ඇතුළෙන් gradient එක යන animation එක */
+.eh-biz-btn:active,
+.eh-biz-btn.is-clicked {
+  transform: scale(0.97);
+}
+
+.eh-biz-btn:active::before,
+.eh-biz-btn.is-clicked::before {
+  opacity: 1;
+  animation: btn-gradient-sweep 0.55s ease-out forwards;
+}
+
+@keyframes btn-gradient-sweep {
+  0% {
+    background-position: 120% 0;
+    opacity: 0.95;
+  }
+  100% {
+    background-position: -120% 0;
+    opacity: 0;
+  }
+}
+
+.hero-typewriter {
+  position: fixed;
+  top: 22%;
+  left: 8%;
+  max-width: 84%;
+  font-family: 'Space Mono', monospace;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.tw-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background-color: rgba(255, 255, 255, 0.8);
+  animation: hero-cursor 650ms steps(2, end) infinite;
+}
+
+@keyframes hero-cursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.role-zones {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.role-zone {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 8px 12px;
+  text-align: left;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.role-zone:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 22px rgba(255, 210, 150, 0.16);
+}
+
+.role-zone:active {
+  transform: translateY(-1px) scale(0.985);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.role-zone__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.role-zone__arrow {
+  display: inline-block;
+  font-size: 0.9em;
+  opacity: 0.55;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.role-zone:hover .role-zone__arrow {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.role-zone .anim-type {
+  position: relative;
+  display: inline-block;
+  margin-top: 6px;
+  min-height: 1.2em;
+  font-size: clamp(0.68rem, 0.95vw, 0.85rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 165, 0.85);
+}
+
+.role-zone .anim-type::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  background-color: rgba(255, 255, 255, 0.8);
+  animation: role-blink 800ms infinite;
+}
+
+@keyframes role-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Desktop (Caeepture.jpg layout) */
+.role-zone--designer {
+  top: 52%;
+  left: 7%;
+}
+
+.role-zone--developer {
+  top: 39%;
+  right: 16%;
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ship-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.eh-warp-fade {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.45s ease;
+}
+
+.eh-warp-fade.is-active {
+  opacity: 1;
+}
+
+/* Tablet / iPad Pro */
+@media (max-width: 1024px) {
+  .eh-canvas {
+    transform: translate(0%, 30%) rotate(0deg) scale(1);
+  }
+
+  .eh-biz-btn {
+    top: 28px;
+    right: 6%;
+    padding: 9px 20px;
+    font-size: 0.85rem;
+  }
+
+  .hero-typewriter {
+    top: 20%;
+    left: 6%;
+    max-width: 88%;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+
+  .role-zone--designer {
+    top: 48%;
+    left: 8%;
+  }
+
+  .role-zone--developer {
+    top: 38%;
+    right: 10%;
+  }
+}
+
+/* Mobile Phone / apple iphone 17 pro max */
+@media (max-width: 600px) {
+  .eh-canvas {
+    transform: translate(0%, 28%) rotate(0deg) scale(1.05);
+  }
+
+  .eh-biz-btn {
+    top: 22px;
+    right: 6%;
+    padding: 7px 15px;
+    font-size: 0.72rem;
+  }
+
+  .hero-typewriter {
+    top: 10%;
+    left: 6%;
+    max-width: 88%;
+    white-space: normal;
+  }
+
+  .role-zone--designer {
+    top: 38%;
+    left: 6%;
+    max-width: 44%;
+  }
+
+  .role-zone--developer {
+    top: 38%;
+    right: 6%;
+    max-width: 44%;
+    text-align: right;
+  }
+
+  .role-zone--developer .anim-type {
+    text-align: right;
+  }
+}
+

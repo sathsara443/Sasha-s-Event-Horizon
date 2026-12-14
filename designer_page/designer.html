@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <div class="bg-marquee" id="bgMarquee" data-text="DESIGNER" aria-hidden="true">
+    <div class="bg-marquee__row bg-marquee__row--left"></div>
+    <div class="bg-marquee__row bg-marquee__row--right"></div>
+    <div class="bg-marquee__row bg-marquee__row--left"></div>
+    <div class="bg-marquee__texture"></div>
+    <div class="bg-marquee__glow"></div>
+  </div>
+
+  <div class="stack" id="stack">
+
+    <section class="hero">
+      <div class="glitch" data-interval="3500">
+        <img class="glitch__img is-active" src="portrait-2.png" data-stay-ms="2500" alt="Sasha portrait">
+        <img class="glitch__img" src="portrait-2.png" data-stay-ms="4500" alt="Sasha portrait">
+      </div>
+
+      <aside class="hero__l">
+        <figure class="ph card" data-label="HERO CARD">
+          <img src="2026-ACH.jpeg" alt="2026 stage production and media achievement">
+        </figure>
+        <p>On March 22, 2026, I single-handedly executed a project involving LED background screens for a dance festival held at the Polgolla Mahinda Rajapaksa Stage.</p>
+      </aside>
+
+      <aside class="hero__r">
+        <img class="sig" src="signature.png" alt="Sasha signature">
+        <p>I was born in the city of Kandy, Sri Lanka, under the name Sathsara Dimuth. However, as that is not my true identity, I have transformed my life and now go by the name Sasha Diwyanjali Nivarthana.</p>
+      </aside>
+    </section>
+
+    <section class="Highlight">
+      <div class="highlight-bg-word" aria-hidden="true">HIGHLIGHTS</div>
+      <div class="track" id="highlightsTrack">
+        <article class="era is-active highlight-era-1" data-year="2026">
+          <figure class="ph card highlight-card-1" data-label="2026 HIGHLIGHT">
+            <img src="2026-ACH.jpeg" alt="2026 highlight">
+          </figure>
+          <h3>2026 HIGHLIGHT</h3>
+          <small>2026 · STAGE &amp; MEDIA</small>
+          <p class="era-desc">On March 22, 2026, I single-handedly executed a project involving LED background screens for a dance festival held at the Polgolla Mahinda Rajapaksa Stage.</p>
+        </article>
+
+        <article class="era" data-year="2025">
+          <figure class="ph card" data-label="2025 HIGHLIGHT">
+            <img src="2025-ACH.jpg" alt="2025 highlight">
+          </figure>
+          <h3>2025 HIGHLIGHT</h3>
+          <small>2025 · WITH BOSS FRIEND</small>
+          <p class="era-desc">In 2025, I worked on several media projects with a friend of mine. He provided significant help in enabling me to gain experience in the media field.</p>
+        </article>
+
+        <article class="era" data-year="2024">
+          <figure class="ph card" data-label="2024 HIGHLIGHT">
+            <img src="2024-ACH.jpg" alt="2024 highlight">
+          </figure>
+          <h3>2024 HIGHLIGHT</h3>
+          <small>2024 · MULTIMEDIA PROJECT</small>
+          <p class="era-desc">Designed all graphic elements and stage backdrop LED visuals for the 'Thanama Nam Kala' (Naming the Venue) ceremony, held on August 15, 2024, at the Karaliya Performance Space in Kandy.</p>
+        </article>
+      </div>
+
+      <div class="highlight-dots" id="highlightDots" aria-label="Highlight slides"></div>
+
+      <div class="years">
+        <span>2024</span>
+        <span>2025</span>
+        <span>2026</span>
+      </div>
+
+      <section class="Creative" id="creativeSection" aria-label="Creative showcase">
+        <div class="creative__inner">
+          <div class="creative__quote-mark" aria-hidden="true">”</div>
+          <h2 class="creative__headline">
+            <span class="creative__line" data-text="Notable works in">Notable works in</span>
+            <span class="creative__line" data-text="my creative collection">my creative collection</span>
+          </h2>
+          <p class="creative__sub">
+            Selected stage visuals, motion edits, and custom graphic works crafted with care and distinct visual identity.
+          </p>
+        </div>
+
+        <div class="creative__cards" id="creativeCardsStack"></div>
+      </section>
+    </section>
+
+  </div>
+
+  <section class="Category" id="categorySection" aria-label="Design categories">
+    <h2 class="category-bg-word" data-text="CATEGORY" aria-hidden="true">CATEGORY</h2>
+
+    <div class="category-progress" id="categoryProgress" aria-hidden="true">
+      <div class="category-progress__bar"><i></i></div>
+      <div class="category-progress__ticks">
+        <span class="is-active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="category-track" id="categoryTrack">
+      <article class="category-item is-active" data-category="post-design" data-index="0">
+        <div class="cat-info">
+          <h3>POST DESIGN</h3>
+          <p>Social media posts, event posters, promotional campaigns, and bold visual compositions crafted for impact.</p>
+          <div class="cat-deck-nav" aria-label="Post Design cards navigation">
+            <button type="button" class="cat-step-btn" data-dir="-1" aria-label="Previous card">‹</button>
+            <span class="cat-step-count">1 / 5</span>
+            <button type="button" class="cat-step-btn" data-dir="1" aria-label="Next card">›</button>
+          </div>
+        </div>
+
+        <div class="cat-deck" data-category="post-design"></div>
+
+        <div class="cat-actions">
+          <button type="button" class="cat-view-btn" data-open-category="post-design">VIEW ALL</button>
+        </div>
+      </article>
+
+      <article class="category-item" data-category="logo-design" data-index="1">
+        <div class="cat-info">
+          <h3>LOGO DESIGN</h3>
+          <p>Distinctive brand marks, custom wordmarks, and timeless visual identities tailored to each client.</p>
+          <div class="cat-deck-nav" aria-label="Logo Design cards navigation">
+            <button type="button" class="cat-step-btn" data-dir="-1" aria-label="Previous card">‹</button>
+            <span class="cat-step-count">1 / 5</span>
+            <button type="button" class="cat-step-btn" data-dir="1" aria-label="Next card">›</button>
+          </div>
+        </div>
+
+        <div class="cat-deck" data-category="logo-design"></div>
+
+        <div class="cat-actions">
+          <button type="button" class="cat-view-btn" data-open-category="logo-design">VIEW ALL</button>
+        </div>
+      </article>
+
+      <article class="category-item" data-category="other-design" data-index="2">
+        <div class="cat-info">
+          <h3>OTHER DESIGN</h3>
+          <p>Stage LED backdrops, print layouts, motion frames, and experimental graphic design pieces.</p>
+          <div class="cat-deck-nav" aria-label="Other Design cards navigation">
+            <button type="button" class="cat-step-btn" data-dir="-1" aria-label="Previous card">‹</button>
+            <span class="cat-step-count">1 / 5</span>
+            <button type="button" class="cat-step-btn" data-dir="1" aria-label="Next card">›</button>
+          </div>
+        </div>
+
+        <div class="cat-deck" data-category="other-design"></div>
+
+        <div class="cat-actions">
+          <button type="button" class="cat-view-btn" data-open-category="other-design">VIEW ALL</button>
+        </div>
+      </article>
+
+      <article class="category-item" data-category="my-timeline-images" data-index="3">
+        <div class="cat-info">
+          <h3>MY TIMELINE IMAGES</h3>
+          <p>Personal creative milestones, behind-the-scenes production frames, and memorable stage moments.</p>
+          <div class="cat-deck-nav" aria-label="My Timeline Images cards navigation">
+            <button type="button" class="cat-step-btn" data-dir="-1" aria-label="Previous card">‹</button>
+            <span class="cat-step-count">1 / 5</span>
+            <button type="button" class="cat-step-btn" data-dir="1" aria-label="Next card">›</button>
+          </div>
+        </div>
+
+        <div class="cat-deck" data-category="my-timeline-images"></div>
+
+        <div class="cat-actions">
+          <button type="button" class="cat-view-btn" data-open-category="my-timeline-images">VIEW ALL</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="category-mobile-bar">
+      <div class="category-dots" id="categoryDots" aria-label="Category items"></div>
+      <button type="button" class="cat-view-btn" id="categoryMobileViewBtn">VIEW ALL</button>
+    </div>
+  </section>
+
+  <section class="Feedbacks" id="feedbacksSection" aria-label="Feedbacks">
+    <div class="feedbacks__wrap">
+      <header class="feedbacks__header">
+        <span class="feedbacks__badge">Feedbacks</span>
+        <h2 class="feedbacks__title">What they say</h2>
+        <p class="feedbacks__sub">Kind words from people I have worked with.</p>
+      </header>
+
+      <div class="feedbacks__list" id="feedbacksList" aria-label="Feedback comments"></div>
+      <div class="feedbacks__empty" id="feedbacksEmpty" hidden>
+        <p class="feedbacks__empty-msg">No feedbacks yet. Be the first to share your experience!</p>
+      </div>
+
+      <button type="button" class="feedbacks__see-more" id="feedbacksSeeMore" aria-expanded="false" hidden>See More</button>
+
+      <form class="feedbacks__form" id="feedbacksForm" aria-label="Submit your feedback">
+        <h3 class="feedbacks__form-title">Leave your feedback</h3>
+        <p class="feedbacks__form-sub">Your review helps me grow. Thank you!</p>
+
+        <div class="feedbacks__group">
+          <label class="feedbacks__label" for="fb-name">Your name</label>
+          <input id="fb-name" type="text" name="name" required maxlength="60" placeholder="e.g. Kasun">
+        </div>
+
+        <div class="feedbacks__group">
+          <label class="feedbacks__label" for="fb-email">Your Gmail address</label>
+          <input id="fb-email" type="email" name="email" required maxlength="120" placeholder="name@gmail.com">
+        </div>
+
+        <div class="feedbacks__group feedbacks__group--rating">
+          <span class="feedbacks__label">Your rating</span>
+          <div class="feedbacks__stars" role="radiogroup" aria-label="Rate your experience (1 to 5 stars)">
+            <input type="radio" name="rating" value="1" id="fb-r-1" required><label class="feedbacks__star" for="fb-r-1" aria-label="1 star">★</label>
+            <input type="radio" name="rating" value="2" id="fb-r-2"><label class="feedbacks__star" for="fb-r-2" aria-label="2 stars">★</label>
+            <input type="radio" name="rating" value="3" id="fb-r-3"><label class="feedbacks__star" for="fb-r-3" aria-label="3 stars">★</label>
+            <input type="radio" name="rating" value="4" id="fb-r-4"><label class="feedbacks__star" for="fb-r-4" aria-label="4 stars">★</label>
+            <input type="radio" name="rating" value="5" id="fb-r-5"><label class="feedbacks__star" for="fb-r-5" aria-label="5 stars">★</label>
+          </div>
+        </div>
+
+        <div class="feedbacks__group">
+          <label class="feedbacks__label" for="fb-message">Your review</label>
+          <textarea id="fb-message" name="message" required maxlength="1000" rows="5" placeholder="Tell me about your experience working with me..."></textarea>
+        </div>
+
+        <div class="feedbacks__group">
+          <label class="feedbacks__label" for="fb-photo">Profile picture (Google Drive sharing link, optional)</label>
+          <input id="fb-photo" type="url" name="photoUrl" maxlength="300" placeholder="https://drive.google.com/file/d/FILE_ID/view">
+        </div>
+
+        <button type="submit" class="feedbacks__submit">Send feedback</button>
+        <p class="feedbacks__msg" id="feedbacksMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="cat-modal" id="categoryModal" hidden aria-modal="true" role="dialog" aria-labelledby="catModalTitle">
+    <div class="cat-modal__backdrop" data-close-modal></div>
+    <div class="cat-modal__dialog">
+      <div class="cat-modal__top">
+        <div class="cat-modal__heading">
+          <span class="cat-modal__badge" id="catModalBadge">POST DESIGN</span>
+          <span class="cat-modal__counter" id="catModalCounter">1 / 5</span>
+        </div>
+        <button type="button" class="cat-modal__close" data-close-modal aria-label="Close viewer">✕</button>
+      </div>
+
+      <div class="cat-modal__stage">
+        <button type="button" class="cat-modal__nav cat-modal__nav--prev" id="catModalPrev" aria-label="Previous card">‹</button>
+        <figure class="cat-modal__polaroid">
+          <div class="cat-modal__frame ph" id="catModalFrame" data-label="NO IMAGE">
+            <img id="catModalImg" src="" alt="">
+          </div>
+          <figcaption class="cat-modal__caption">
+            <h4 id="catModalTitle">CARD TITLE</h4>
+            <p id="catModalDate"></p>
+          </figcaption>
+        </figure>
+        <button type="button" class="cat-modal__nav cat-modal__nav--next" id="catModalNext" aria-label="Next card">›</button>
+      </div>
+
+      <div class="cat-modal__thumbs" id="catModalThumbs" aria-label="Cards in this category"></div>
+    </div>
+  </div>
+
+  <div class="ribbon" role="region" aria-label="Design and 3D software I use">
+    <div class="ribbon-view">
+      <div class="ribbon-track"></div>
+    </div>
+  </div>
+
+  <section class="contact-section" id="contact" aria-label="Contact information">
+    <div class="mesh-bg" aria-hidden="true"></div>
+
+    <div class="contact-container">
+      <div class="contact-header">
+        <span class="contact-badge">get in touch</span>
+        <h2>Let’s create something<br>remarkable together.</h2>
+        <p class="contact-sub">Have a project in mind or just want to say hi?<br>I’m always open to new collaborations.</p>
+      </div>
+
+      <div class="contact-grid">
+        <a href="mailto:sathsaradimuth443@gmail.com" class="contact-card">
+          <span class="card-icon" aria-hidden="true">✉️</span>
+          <span class="card-label">Email</span>
+          <span class="card-value">sathsaradimuth443@gmail.com</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="tel:+94721521662" class="contact-card">
+          <span class="card-icon" aria-hidden="true">📞</span>
+          <span class="card-label">Call</span>
+          <span class="card-value">0721521662</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="https://wa.me/94753972158" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="card-icon" aria-hidden="true">💬</span>
+          <span class="card-label">WhatsApp</span>
+          <span class="card-value">0753972158</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="https://wa.me/94721521662" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="card-icon" aria-hidden="true">💼</span>
+          <span class="card-label">Business WhatsApp</span>
+          <span class="card-value">0721521662</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.facebook.com/share/1GKMeZEQLa/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+          <span class="social-icon" aria-hidden="true">f</span>
+          <span class="social-text">Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/the_sash_creator?gwpx=MXh3MHlhe" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+          <span class="social-icon" aria-hidden="true">◉</span>
+          <span class="social-text">Instagram</span>
+        </a>
+      </div>
+
+      <p class="contact-footnote">Based in Sri Lanka · available worldwide</p>
+    </div>
+  </section>
+
+  <section class="workflow-section" id="workflow" aria-label="Workflow and deliverables">
+    <div class="wf-bg" aria-hidden="true"></div>
+
+    <div class="wf-container">
+      <header class="wf-header">
+        <span class="wf-badge">process</span>
+        <h2 class="wf-title">How I <span class="wf-accent">Work</span></h2>
+        <p class="wf-subtitle">
+          A clear five-step workflow — from first brief to final delivery.
+        </p>
+      </header>
+
+      <ol class="wf-steps" role="list">
+        <li class="wf-step" tabindex="0" data-step="01">
+          <div class="wf-step-inner">
+            <span class="wf-step-number" aria-hidden="true">01</span>
+            <div class="wf-step-body">
+              <h3 class="wf-step-title">Brief &amp; Vision</h3>
+              <p class="wf-step-desc">
+                Understand the project goal, target audience, visual references / mood,
+                and timeline clearly.
+              </p>
+            </div>
+            <span class="wf-step-dot" aria-hidden="true"></span>
+          </div>
+        </li>
+
+        <li class="wf-step" tabindex="0" data-step="02">
+          <div class="wf-step-inner">
+            <span class="wf-step-number" aria-hidden="true">02</span>
+            <div class="wf-step-body">
+              <h3 class="wf-step-title">Concept &amp; Direction</h3>
+              <p class="wf-step-desc">
+                Shape and confirm the core creative concept, visual direction,
+                colors / composition, 3D / visual angles, or motion flow.
+              </p>
+            </div>
+            <span class="wf-step-dot" aria-hidden="true"></span>
+          </div>
+        </li>
+
+        <li class="wf-step" tabindex="0" data-step="03">
+          <div class="wf-step-inner">
+            <span class="wf-step-number" aria-hidden="true">03</span>
+            <div class="wf-step-body">
+              <h3 class="wf-step-title">Craft &amp; Build</h3>
+              <p class="wf-step-desc">
+                Build clean, high-detail work using the right tools
+                (Ps, Ai, Figma, Blender, C4D, CLO 3D, Ae / Pr, Resolume, etc.).
+              </p>
+            </div>
+            <span class="wf-step-dot" aria-hidden="true"></span>
+          </div>
+        </li>
+
+        <li class="wf-step" tabindex="0" data-step="04">
+          <div class="wf-step-inner">
+            <span class="wf-step-number" aria-hidden="true">04</span>
+            <div class="wf-step-body">
+              <h3 class="wf-step-title">Refine &amp; Polish</h3>
+              <p class="wf-step-desc">
+                Apply feedback adjustments and polish details — lighting / colors,
+                typography, and overall output quality.
+              </p>
+            </div>
+            <span class="wf-step-dot" aria-hidden="true"></span>
+          </div>
+        </li>
+
+        <li class="wf-step" tabindex="0" data-step="05">
+          <div class="wf-step-inner">
+            <span class="wf-step-number" aria-hidden="true">05</span>
+            <div class="wf-step-body">
+              <h3 class="wf-step-title">Final Delivery</h3>
+              <p class="wf-step-desc">
+                Deliver organized, ready-to-use files / assets tailored for
+                web, print, social, 3D, or motion / live use.
+              </p>
+            </div>
+            <span class="wf-step-dot" aria-hidden="true"></span>
+          </div>
+        </li>
+      </ol>
+
+      <header class="wf-header wf-header--second">
+        <span class="wf-badge">deliverables</span>
+        <h2 class="wf-title">What I <span class="wf-accent">Create</span></h2>
+        <p class="wf-subtitle">
+          Design capabilities and ready-to-use assets I build for clients.
+        </p>
+      </header>
+
+      <div class="wf-create-grid">
+        <article class="wf-card" tabindex="0">
+          <div class="wf-card-glow" aria-hidden="true"></div>
+          <span class="wf-card-icon" aria-hidden="true">✦</span>
+          <h3 class="wf-card-title">Brand &amp; Visual Identity</h3>
+          <p class="wf-card-desc">
+            Logos, visual direction, brand assets, social media &amp; print creatives.
+          </p>
+          <ul class="wf-card-tags" aria-label="includes">
+            <li>Logos</li>
+            <li>Visual direction</li>
+            <li>Social &amp; print</li>
+          </ul>
+        </article>
+
+        <article class="wf-card" tabindex="0">
+          <div class="wf-card-glow" aria-hidden="true"></div>
+          <span class="wf-card-icon" aria-hidden="true">◈</span>
+          <h3 class="wf-card-title">UI / Digital Design</h3>
+          <p class="wf-card-desc">
+            Modern interfaces, clean web / app layouts, design systems &amp;
+            interactive prototypes.
+          </p>
+          <ul class="wf-card-tags" aria-label="includes">
+            <li>Interfaces</li>
+            <li>Design systems</li>
+            <li>Prototypes</li>
+          </ul>
+        </article>
+
+        <article class="wf-card" tabindex="0">
+          <div class="wf-card-glow" aria-hidden="true"></div>
+          <span class="wf-card-icon" aria-hidden="true">⬡</span>
+          <h3 class="wf-card-title">3D &amp; Garment Visuals</h3>
+          <p class="wf-card-desc">
+            3D product renders, 3D visuals, CLO 3D / apparel &amp;
+            3D presentation assets.
+          </p>
+          <ul class="wf-card-tags" aria-label="includes">
+            <li>3D renders</li>
+            <li>CLO 3D apparel</li>
+            <li>Presentation assets</li>
+          </ul>
+        </article>
+
+        <article class="wf-card" tabindex="0">
+          <div class="wf-card-glow" aria-hidden="true"></div>
+          <span class="wf-card-icon" aria-hidden="true">▶</span>
+          <h3 class="wf-card-title">Motion, Video &amp; Live Visuals</h3>
+          <p class="wf-card-desc">
+            Motion graphics, promo edits, visual loops, and stage / VJ /
+            Resolume visuals.
+          </p>
+          <ul class="wf-card-tags" aria-label="includes">
+            <li>Motion graphics</li>
+            <li>Promo edits</li>
+            <li>Live / VJ</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="ft-bg" aria-hidden="true"></div>
+
+    <div class="ft-container">
+      <div class="ft-signoff">
+        <span class="ft-badge">designer portfolio</span>
+        <h2 class="ft-name">Sasha Diwyanjali Nivarthana</h2>
+        <p class="ft-tagline">
+          Design that moves — from first idea to final frame.
+        </p>
+      </div>
+
+      <div class="ft-horizon-wrap">
+        <a href="/landing_page/main.html" class="ft-horizon-btn" aria-label="Back to Event Horizon — landing page">
+          <span class="ft-horizon-icon" aria-hidden="true">✦</span>
+          <span class="ft-horizon-text">Back to Event Horizon</span>
+          <span class="ft-horizon-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <nav class="ft-nav" aria-label="Quick navigation">
+        <ul class="ft-nav-list">
+          <li><a href="#top" class="ft-nav-link">Top</a></li>
+          <li><a href="#categorySection" class="ft-nav-link">Work</a></li>
+          <li><a href="#feedbacksSection" class="ft-nav-link">Feedbacks</a></li>
+          <li><a href="#contact" class="ft-nav-link">Contact</a></li>
+          <li><a href="#workflow" class="ft-nav-link">Workflow</a></li>
+        </ul>
+        <a href="developer.html" class="ft-switch-link" aria-label="Switch to Developer page">
+          <span class="ft-switch-dot" aria-hidden="true"></span>
+          <span>Switch to Developer</span>
+        </a>
+      </nav>
+
+      <div class="ft-bottom-row">
+        <div class="ft-social" aria-label="Social links">
+          <a href="mailto:sathsaradimuth443@gmail.com" class="ft-social-link" aria-label="Email">
+            <span class="ft-social-icon" aria-hidden="true">✉</span>
+            <span class="ft-social-text">Email</span>
+          </a>
+          <a href="https://www.facebook.com/share/1GKMeZEQLa/" target="_blank" rel="noopener noreferrer" class="ft-social-link" aria-label="Facebook">
+            <span class="ft-social-icon" aria-hidden="true">f</span>
+            <span class="ft-social-text">Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/the_sash_creator?gwpx=MXh3MHlhe" target="_blank" rel="noopener noreferrer" class="ft-social-link" aria-label="Instagram">
+            <span class="ft-social-icon" aria-hidden="true">◉</span>
+            <span class="ft-social-text">Instagram</span>
+          </a>
+        </div>
+
+        <button type="button" class="ft-top-btn" id="ftBackToTop" aria-label="Back to top">
+          <span class="ft-top-arrow" aria-hidden="true">↑</span>
+          <span class="ft-top-text">Back to Top</span>
+        </button>
+      </div>
+
+      <div class="ft-closing">
+        <span class="ft-closing-dot" aria-hidden="true"></span>
+        <span class="ft-closing-text">No copyright claim — created by Sasha Diwyanjali Nivarthana.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

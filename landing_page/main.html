@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+  <!-- web body settings -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    body > canvas {
+      position: fixed;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      z-index: 1;
+    }
+    .portfolio-ui {
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+  <title>my portfolio</title>
+</head>
+
+<body>
+
+  <!-- අහසේ animation එක -->
+  <div class="sky-stars">
+    <div class="stars small"></div>
+    <div class="stars medium"></div>
+    <div class="stars large"></div>
+  </div>
+
+  <!-- ඔයාගේ UI / Content -->
+  <div class="ui-layer" style="position: relative; z-index: 10;">
+    <a href="#" target="_blank" rel="noopener noreferrer" class="eh-biz-btn">
+    <span>Go For Business</span>
+    </a>
+    <h1 class="hero-typewriter" data-text="WELCOME TO MY EVENT HORIZON"></h1>
+    <div class="role-zones">
+
+    <!-- වම් පැත්ත: Designer -->
+    <button type="button" class="role-zone role-zone--designer" data-role="designer" data-target="/designer_page/designer.html">
+      <span class="role-zone__label">Designer</span>
+      <span class="anim-type" data-text='["Graphic and video design", "UI / UX & INTERACTION", "3D & BRAND WORLDS"]'></span>
+    </button>
+
+    <!-- දකුණු පැත්ත: Developer -->
+    <button type="button" class="role-zone role-zone--developer" data-role="developer" data-target="developer.html">
+      <span class="role-zone__label">Developer</span>
+      <span class="anim-type" data-text='["FRONTEND & WEBGL", "CREATIVE CODE & SHADERS", "SCALABLE ARCHITECTURE"]'></span>
+    </button>
+    </div>
+
+    <div class="eh-warp-fade" id="ehWarpFade"></div>
+
+  </div>
+
+
+<!-- script.js connection -->
+<script type="module" src="./script.js"></script>
+</body>
+</html>
