@@ -1,414 +1,466 @@
-/* =========================================================
-   app.js — vanilla JS port of the compiled HomePage tree
-   Sections: LoaderHelmetFill, HeroPortraitHelmetZoom,
-   MetricsTrackDraw, ProductCarAeroScroll, GalleryScatterRun,
-   SocialProofBrushMarquee, SocialFeedFan
-   ========================================================= */
-(function () {
+(() => {
   'use strict';
 
-  var CDN = 'https://storage.googleapis.com/webild/default/templates/racing-driver/';
-  var reduce = !!(window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduceMotion = !!(
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $$(sel, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
-  }
-  function raf(fn) { return window.requestAnimationFrame(fn); }
+  /* =========================================================
+     1. RED TOPOGRAPHIC BACKGROUND (#topo)
+     ========================================================= */
+  function initTopo() {
+    const canvas = document.getElementById('topo');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  /* ---------------------------------------------------------
-     DATA — every prop of the original components
-     --------------------------------------------------------- */
+    const CONFIG = {
+      lineColor: [225, 10, 10],
+      lineAlpha: 0.32,
+      lineWidth: 1.1,
+      levels: 9,
+      cell: 14,
+      scale: 0.0016,
+      speed: 0.00006
+    };
 
-  /* SocialProofBrushMarquee → items */
-  var PARTNERS = [
-    { name: 'IWC',       note: 'Schaffhausen', style: 'spaced'    },
-    { name: 'Dior',                            style: 'serif'     },
-    { name: 'lululemon',                       style: 'soft'      },
-    { name: 'Monster',   note: 'Energy',       style: 'condensed' },
-    { name: 'Bell',                            style: 'pill'      },
-    { name: '+44',                             style: 'wide'      },
-    { name: 'Almave',                          style: 'serif-caps'},
-    { name: 'Mission',   note: '44',           style: 'caps'      }
-  ];
+    let W = 0;
+    let H = 0;
+    let cols = 0;
+    let rows = 0;
+    let field = new Float32Array(0);
 
-  /* SocialFeedFan → items */
-  var FEED = [
-    { imageSrc: CDN + 'varsity-jacket-street-1600.webp', imageAlt: 'Street style in a varsity jacket',       href: 'https://instagram.com' },
-    { imageSrc: CDN + 'neon-night-portrait-1600.webp',   imageAlt: 'Night portrait under neon lights',      href: 'https://instagram.com' },
-    { imageSrc: CDN + 'paddock-smile-1600.webp',         imageAlt: 'Smiling in the paddock',                href: 'https://instagram.com' },
-    { imageSrc: CDN + 'cockpit-seat-1600.webp',          imageAlt: 'In the cockpit of the Ferrari',          href: 'https://instagram.com' },
-    { imageSrc: CDN + 'bulldog-at-home-1600.webp',       imageAlt: 'At home with his bulldog',              href: 'https://instagram.com' },
-    { imageSrc: CDN + 'podium-celebration-1600.webp',    imageAlt: 'Celebrating on the podium',             href: 'https://instagram.com' },
-    { imageSrc: CDN + 'grid-walk-1600.webp',             imageAlt: 'Walking onto the grid',                 href: 'https://instagram.com' }
-  ];
-
-  var FEED_ROT  = [-6, 3, -2, 1, -3, 4, -5];
-  var FEED_LIFT = [20, 8, 0, 6, 12, 4, 18];
-
-  /* ---------------------------------------------------------
-     SocialProofBrushMarquee — render + clone for seamless loop
-     --------------------------------------------------------- */
-  function partnerNode(p) {
-    var el = document.createElement('div');
-    el.className = 'partner partner--' + p.style;
-
-    var name = document.createElement('span');
-    name.className = 'partner__name';
-    name.textContent = p.name;
-    el.appendChild(name);
-
-    if (p.note) {
-      var note = document.createElement('span');
-      note.className = 'partner__note';
-      note.textContent = p.note;
-      el.appendChild(note);
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / CONFIG.cell) + 2;
+      rows = Math.ceil(H / CONFIG.cell) + 2;
+      field = new Float32Array(cols * rows);
     }
-    return el;
+
+    function noise(x, y, t) {
+      return (
+        Math.sin(x * 1.00 + t * 1.3 + Math.sin(y * 0.7 + t)) * 0.55 +
+        Math.sin(y * 1.20 - t * 1.1 + Math.cos(x * 0.8 - t * 0.7)) * 0.45 +
+        Math.sin((x + y) * 0.65 + t * 0.9) * 0.35 +
+        Math.cos((x - y) * 0.45 - t * 0.6 + Math.sin(x * 0.3)) * 0.30
+      );
+    }
+
+    function buildField(t) {
+      const s = CONFIG.scale * CONFIG.cell * 6;
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          field[j * cols + i] = noise(i * s, j * s, t);
+        }
+      }
+    }
+
+    function drawLevel(level) {
+      const c = CONFIG.cell;
+      const lerp = (a, b) => (level - a) / (b - a);
+      ctx.beginPath();
+
+      for (let j = 0; j < rows - 1; j++) {
+        for (let i = 0; i < cols - 1; i++) {
+          const a = field[j * cols + i];
+          const b = field[j * cols + i + 1];
+          const d = field[(j + 1) * cols + i];
+          const e = field[(j + 1) * cols + i + 1];
+
+          let idx = 0;
+          if (a > level) idx |= 8;
+          if (b > level) idx |= 4;
+          if (e > level) idx |= 2;
+          if (d > level) idx |= 1;
+          if (idx === 0 || idx === 15) continue;
+
+          const x = i * c;
+          const y = j * c;
+          const top = [x + lerp(a, b) * c, y];
+          const right = [x + c, y + lerp(b, e) * c];
+          const bottom = [x + lerp(d, e) * c, y + c];
+          const left = [x, y + lerp(a, d) * c];
+
+          const seg = (p, q) => {
+            ctx.moveTo(p[0], p[1]);
+            ctx.lineTo(q[0], q[1]);
+          };
+
+          switch (idx) {
+            case 1: case 14: seg(left, bottom); break;
+            case 2: case 13: seg(bottom, right); break;
+            case 3: case 12: seg(left, right); break;
+            case 4: case 11: seg(top, right); break;
+            case 5: seg(top, left); seg(bottom, right); break;
+            case 6: case 9: seg(top, bottom); break;
+            case 7: case 8: seg(top, left); break;
+            case 10: seg(top, right); seg(left, bottom); break;
+          }
+        }
+      }
+      ctx.stroke();
+    }
+
+    function frame(now = 0) {
+      const t = now * CONFIG.speed * 60;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#040404';
+      ctx.fillRect(0, 0, W, H);
+
+      buildField(t);
+
+      const [r, g, b] = CONFIG.lineColor;
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${CONFIG.lineAlpha})`;
+      ctx.lineWidth = CONFIG.lineWidth;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      for (let k = 0; k < CONFIG.levels; k++) {
+        const level = -1.1 + (2.2 * (k + 0.5)) / CONFIG.levels;
+        drawLevel(level);
+      }
+
+      if (!reduceMotion) {
+        requestAnimationFrame(frame);
+      }
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    requestAnimationFrame(frame);
   }
 
-  function initMarquee() {
-    var track = $('#marqueeTrack');
-    if (!track) return;
+  /* =========================================================
+     2. HERO DUAL-IMAGE REVEAL (portrait-2.png -> 3D_hero.png)
+     ========================================================= */
+  function initHeroReveal() {
+    const stage = document.getElementById('revealStage');
+    const canvas = document.getElementById('revealCanvas');
+    const bottomImg = document.getElementById('bottomImg');
+    if (!stage || !canvas) return;
 
-    var frag = document.createDocumentFragment();
-    PARTNERS.forEach(function (p) { frag.appendChild(partnerNode(p)); });
-    track.appendChild(frag);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    /* second copy: identical width → translateX(-50%) loops perfectly */
-    var clone = document.createDocumentFragment();
-    PARTNERS.forEach(function (p) { clone.appendChild(partnerNode(p)); });
-    track.appendChild(clone);
-  }
+    const SETTINGS = {
+      topImageSrc: 'portrait-2.png',
+      alignX: 0,
+      alignY: 0,
+      alignScale: 1,
+      cropX: 0.5,
+      cropY: 0.15,
+      brushRadius: 68,
+      recoverySpeed: 0.16,
+      strokeStep: 8
+    };
 
-  /* ---------------------------------------------------------
-     SocialFeedFan — render the fanned feed cards
-     --------------------------------------------------------- */
-  function initFeed() {
-    var fan = $('#socialFan');
-    if (!fan) return;
+    const topImg = new Image();
+    topImg.src = SETTINGS.topImageSrc;
 
-    FEED.forEach(function (item, i) {
-      var a = document.createElement('a');
-      a.className = 'feed';
-      a.href = item.href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.setAttribute('aria-label', item.imageAlt);
-      a.style.setProperty('--rot', FEED_ROT[i % FEED_ROT.length] + 'deg');
-      a.style.setProperty('--lift', FEED_LIFT[i % FEED_LIFT.length] + 'px');
-      a.style.setProperty('--d', (i * 90) + 'ms');
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
 
-      var img = document.createElement('img');
-      img.src = item.imageSrc;
-      img.alt = item.imageAlt;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.width = 800;
-      img.height = 1000;
+    let boxW = 0;
+    let boxH = 0;
+    let lastX = null;
+    let lastY = null;
 
-      a.appendChild(img);
-      fan.appendChild(a);
+    function applyBottomAlignment() {
+      if (!bottomImg) return;
+      bottomImg.style.setProperty('--vx', `${SETTINGS.alignX}px`);
+      bottomImg.style.setProperty('--vy', `${SETTINGS.alignY}px`);
+      bottomImg.style.setProperty('--vs', `${SETTINGS.alignScale}`);
+    }
+
+    function resizeStage() {
+      applyBottomAlignment();
+      const rect = stage.getBoundingClientRect();
+      boxW = Math.max(1, rect.width);
+      boxH = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(boxW * dpr);
+      canvas.height = Math.round(boxH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      maskCanvas.width = Math.round(boxW * dpr);
+      maskCanvas.height = Math.round(boxH * dpr);
+      maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawCoverImage(targetCtx, img, w, h) {
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      if (!iw || !ih) return;
+
+      const scale = Math.max(w / iw, h / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (w - dw) * SETTINGS.cropX;
+      const dy = (h - dh) * SETTINGS.cropY;
+      targetCtx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function stamp(x, y) {
+      const r = SETTINGS.brushRadius;
+      const grad = maskCtx.createRadialGradient(x, y, r * 0.15, x, y, r);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.95)');
+      grad.addColorStop(0.6, 'rgba(0, 0, 0, 0.45)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+      maskCtx.save();
+      maskCtx.fillStyle = grad;
+      maskCtx.beginPath();
+      maskCtx.arc(x, y, r, 0, Math.PI * 2);
+      maskCtx.fill();
+      maskCtx.restore();
+    }
+
+    function strokeTo(x, y) {
+      if (lastX !== null && lastY !== null) {
+        const dist = Math.hypot(x - lastX, y - lastY);
+        const steps = Math.max(1, Math.ceil(dist / SETTINGS.strokeStep));
+        for (let i = 1; i <= steps; i++) {
+          const ix = lastX + ((x - lastX) * i) / steps;
+          const iy = lastY + ((y - lastY) * i) / steps;
+          stamp(ix, iy);
+        }
+      } else {
+        stamp(x, y);
+      }
+      lastX = x;
+      lastY = y;
+    }
+
+    function updatePointer(clientX, clientY) {
+      const r = stage.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      strokeTo(x, y);
+
+      if (!reduceMotion) {
+        const nx = (x / Math.max(1, r.width)) - 0.5;
+        const ny = (y / Math.max(1, r.height)) - 0.5;
+        stage.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+        stage.style.setProperty('--py', `${(ny * 10).toFixed(1)}px`);
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, boxW, boxH);
+
+      if (topImg.complete && topImg.naturalWidth > 0) {
+        drawCoverImage(ctx, topImg, boxW, boxH);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(maskCanvas, 0, 0, boxW, boxH);
+        ctx.restore();
+      }
+
+      maskCtx.save();
+      maskCtx.globalCompositeOperation = 'destination-out';
+      maskCtx.fillStyle = `rgba(0, 0, 0, ${SETTINGS.recoverySpeed})`;
+      maskCtx.fillRect(0, 0, boxW, boxH);
+      maskCtx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    stage.addEventListener('pointerenter', (e) => {
+      const r = stage.getBoundingClientRect();
+      lastX = e.clientX - r.left;
+      lastY = e.clientY - r.top;
+      updatePointer(e.clientX, e.clientY);
     });
+
+    stage.addEventListener('pointermove', (e) => {
+      updatePointer(e.clientX, e.clientY);
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      lastX = null;
+      lastY = null;
+      stage.style.setProperty('--px', '0px');
+      stage.style.setProperty('--py', '0px');
+    });
+
+    window.addEventListener('resize', resizeStage, { passive: true });
+    topImg.addEventListener('load', resizeStage);
+
+    resizeStage();
+    requestAnimationFrame(render);
   }
 
-  /* ---------------------------------------------------------
-     LoaderHelmetFill
-     --------------------------------------------------------- */
-  function initLoader() {
-    var loader = $('#loader');
-    var fill   = $('#loaderFill');
-    var bar    = $('#loaderBar');
-    var pct    = $('#loaderPct');
-    var brand  = $('#loaderBrand');
+  /* =========================================================
+     3. HIGHLIGHTS: FILTER TABS + RELIABLE SCROLL REVEAL
+     ========================================================= */
+  function initHighlights() {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.work-card');
 
-    function finish() {
-      if (!loader) return;
-      if (brand) brand.classList.add('in');
-      window.setTimeout(function () {
-        loader.classList.add('done');
-        document.body.classList.remove('is-loading');
-        document.dispatchEvent(new CustomEvent('app:ready'));
-        window.setTimeout(function () {
-          if (loader.parentNode) loader.parentNode.removeChild(loader);
-        }, 1000);
-      }, reduce ? 120 : 520);
-    }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
 
-    if (!loader) { finish(); return; }
-
-    var duration = reduce ? 320 : 2200;
-    var start = (window.performance && performance.now) ? performance.now() : Date.now();
-
-    function tick(now) {
-      var p = Math.min(1, (now - start) / duration);
-      /* easeInOutCubic */
-      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      var v = Math.round(e * 100);
-
-      if (fill) fill.style.height = v + '%';
-      if (bar)  bar.style.width  = v + '%';
-      if (pct)  pct.textContent  = String(v);
-
-      if (p < 1) raf(tick);
-      else finish();
-    }
-    raf(tick);
-  }
-
-  /* ---------------------------------------------------------
-     Counters (MetricsTrackDraw + product stats)
-     --------------------------------------------------------- */
-  function animateCount(el) {
-    if (el.getAttribute('data-counted') === '1') return;
-    el.setAttribute('data-counted', '1');
-
-    var to  = parseFloat(el.getAttribute('data-to') || '0');
-    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var out = el.querySelector('b');
-    if (!out) return;
-
-    if (reduce) { out.textContent = to.toFixed(dec); return; }
-
-    var dur = 1600;
-    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-
-    function tick(now) {
-      var p = Math.min(1, (now - t0) / dur);
-      var e = 1 - Math.pow(1 - p, 3);          /* easeOutCubic */
-      out.textContent = (to * e).toFixed(dec);
-      if (p < 1) raf(tick);
-      else out.textContent = to.toFixed(dec);
-    }
-    raf(tick);
-  }
-
-  /* ---------------------------------------------------------
-     MetricsTrackDraw — stroke draw + travelling dot
-     --------------------------------------------------------- */
-  function drawTrack(fig) {
-    var svgRoot = fig.querySelector('.track');
-    var dot = fig.querySelector('.track__dot');
-    if (!svgRoot) return;
-
-    svgRoot.classList.add('drawn');
-    fig.classList.add('drawn');
-
-    if (dot && !reduce) {
-      window.setTimeout(function () { dot.classList.add('run'); }, 1100);
-    }
-  }
-
-  /* ---------------------------------------------------------
-     Reveal / IntersectionObserver
-     --------------------------------------------------------- */
-  function initReveals() {
-    var targets = $$('.reveal, .feed, .hero__card');
-
-    function show(el) {
-      var parent = el.parentElement;
-      if (parent && el.classList.contains('reveal')) {
-        var sibs = Array.prototype.filter.call(parent.children, function (c) {
-          return c.classList.contains('reveal');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        var i = sibs.indexOf(el);
-        if (i > 0) el.style.setProperty('--d', (Math.min(i, 6) * 90) + 'ms');
-      }
 
-      el.classList.add('in');
-
-      if (el.hasAttribute('data-counter')) animateCount(el);
-      if (el.id === 'trackFig') drawTrack(el);
-    }
-
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(show);
-      return;
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        show(entry.target);
-        io.unobserve(entry.target);
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !match);
+          if (match) {
+            card.classList.add('is-visible');
+          }
+        });
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-
-    targets.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ---------------------------------------------------------
-     HeroPortraitHelmetZoom — pointer parallax + scroll zoom
-     --------------------------------------------------------- */
-  function initHero() {
-    var hero     = $('#hero');
-    var parallax = $('#heroParallax');
-    var portrait = $('#heroPortrait');
-    var helmet   = $('#heroHelmet');
-    if (!hero || reduce) return;
-
-    var mx = 0, my = 0, cx = 0, cy = 0;
-
-    hero.addEventListener('mousemove', function (e) {
-      var r = hero.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      mx = (e.clientX - r.left) / r.width - 0.5;
-      my = (e.clientY - r.top) / r.height - 0.5;
-    });
-    hero.addEventListener('mouseleave', function () { mx = 0; my = 0; });
-
-    function loop() {
-      cx += (mx - cx) * 0.075;
-      cy += (my - cy) * 0.075;
-
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var vh = window.innerHeight || 1;
-      var ratio = Math.min(1, y / vh);
-
-      if (parallax) {
-        parallax.style.transform =
-          'translate3d(' + (-cx * 26).toFixed(2) + 'px,' +
-          (-cy * 18).toFixed(2) + 'px,0) scale(' + (1 + ratio * 0.06).toFixed(4) + ')';
-      }
-      if (portrait) {
-        portrait.style.transform =
-          'scale(' + (1.04 + ratio * 0.22).toFixed(4) + ') translate3d(' +
-          (cx * 12).toFixed(2) + 'px,' + (cy * 8).toFixed(2) + 'px,0)';
-      }
-      if (helmet) {
-        helmet.style.transform =
-          'translate3d(' + (cx * 34).toFixed(2) + 'px,' +
-          (cy * 22 - ratio * 60).toFixed(2) + 'px,0) scale(' +
-          (1 + ratio * 0.55).toFixed(4) + ')';
-      }
-
-      raf(loop);
-    }
-    raf(loop);
-  }
-
-  /* ---------------------------------------------------------
-     GalleryScatterRun — per-tile scroll scatter
-     --------------------------------------------------------- */
-  function initScatter() {
-    var tiles = $$('[data-scatter]');
-    if (!tiles.length || reduce) return;
-
-    var vh = window.innerHeight || 1;
-
-    tiles.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      el.setAttribute('data-base', String(r.top + scrollY));
-      el.setAttribute('data-h', String(el.offsetHeight));
     });
 
-    var ticking = false;
+    const revealItems = Array.from(document.querySelectorAll('.reveal-up'));
 
-    function apply() {
-      ticking = false;
-      vh = window.innerHeight || 1;
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-
-      tiles.forEach(function (el) {
-        var base  = parseFloat(el.getAttribute('data-base')) || 0;
-        var h     = parseFloat(el.getAttribute('data-h')) || 0;
-        var speed = parseFloat(el.getAttribute('data-speed')) || 0.15;
-
-        var mid = base - scrollY + h / 2 - vh / 2;
-        if (Math.abs(mid) > vh * 1.4) return;
-
-        el.style.setProperty('--py', (-mid * speed).toFixed(1) + 'px');
+    function revealInView() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      revealItems.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        }
       });
     }
 
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      raf(apply);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.02, rootMargin: '0px 0px -20px 0px' }
+      );
+      revealItems.forEach((el) => observer.observe(el));
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    apply();
+    window.addEventListener('scroll', revealInView, { passive: true });
+    window.addEventListener('resize', revealInView, { passive: true });
+    revealInView();
   }
 
-  /* ---------------------------------------------------------
-     ProductCarAeroScroll — 3D tilt on the model stage
-     --------------------------------------------------------- */
-  function initTilt() {
-    var stage = $('#productStage');
-    var tilt  = $('#productTilt');
-    if (!stage || !tilt || reduce) return;
+  /* =========================================================
+     4. FEEDBACK: LOAD SAVED & APPEND NEW SUBMISSIONS
+     ========================================================= */
+  function initFeedback() {
+    const grid = document.getElementById('feedbackGrid');
+    const form = document.getElementById('feedbackForm');
+    const status = document.getElementById('fbStatus');
+    if (!grid || !form) return;
 
-    stage.addEventListener('mousemove', function (e) {
-      var r = stage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform =
-        'rotateY(' + (px * 10).toFixed(2) + 'deg) rotateX(' +
-        (-py * 7).toFixed(2) + 'deg)';
-    });
+    const STORAGE_KEY = 'site_feedback_items_v1';
 
-    stage.addEventListener('mouseleave', function () {
-      tilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    });
-  }
-
-  /* ---------------------------------------------------------
-     Hero caption — small “message” interaction
-     --------------------------------------------------------- */
-  function initCaption() {
-    var btn = $('#heroCaption');
-    if (!btn) return;
-
-    var lines = [
-      'Still I rise.',
-      'Seven titles, one more chapter in red.',
-      'Spa. Round 13. Full throttle.'
-    ];
-    var idx = 0;
-
-    btn.addEventListener('click', function () {
-      idx = (idx + 1) % lines.length;
-      btn.querySelector('.hero__caption-dot').style.background =
-        idx === 0 ? 'var(--red)' : 'var(--gold)';
-      btn.lastChild.nodeValue = lines[idx];
-    });
-  }
-
-  /* ---------------------------------------------------------
-     BOOT
-     --------------------------------------------------------- */
-  function boot() {
-    initMarquee();
-    initFeed();
-    initHero();
-    initScatter();
-    initTilt();
-    initCaption();
-
-    /* reveals start once the loader is gone (or immediately if absent) */
-    var started = false;
-    function startReveals() {
-      if (started) return;
-      started = true;
-      initReveals();
+    function makeStars(count) {
+      const n = Math.max(1, Math.min(5, Number(count) || 5));
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
     }
 
-    document.addEventListener('app:ready', startReveals);
+    function createCard(item) {
+      const card = document.createElement('article');
+      card.className = 'fb-card reveal-up is-visible';
 
-    /* safety net: never leave the page hidden */
-    window.setTimeout(startReveals, 4000);
+      const stars = document.createElement('div');
+      stars.className = 'fb-card__stars';
+      stars.setAttribute('aria-label', `${item.rating} out of 5 stars`);
+      stars.textContent = makeStars(item.rating);
 
-    initLoader();
+      const quote = document.createElement('p');
+      quote.className = 'fb-card__quote';
+      quote.textContent = `"${item.message}"`;
+
+      const author = document.createElement('div');
+      author.className = 'fb-card__author';
+
+      const name = document.createElement('strong');
+      name.className = 'fb-card__name';
+      name.textContent = item.name;
+
+      const role = document.createElement('span');
+      role.className = 'fb-card__role';
+      role.textContent = item.role || 'Client';
+
+      author.append(name, role);
+      card.append(stars, quote, author);
+      return card;
+    }
+
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    const saved = loadSaved();
+    saved.forEach((item) => {
+      grid.prepend(createCard(item));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const role = form.role.value.trim();
+      const rating = Number(form.rating.value) || 5;
+      const message = form.message.value.trim();
+      if (!name || !message) return;
+
+      const entry = { name, role, rating, message };
+      const updated = [...loadSaved(), entry];
+      saveItems(updated);
+
+      grid.prepend(createCard(entry));
+      form.reset();
+
+      if (status) {
+        status.textContent = 'Thank you! Your feedback has been added.';
+        window.setTimeout(() => {
+          status.textContent = '';
+        }, 4000);
+      }
+    });
+  }
+
+  /* =========================================================
+     5. SINGLE CLEAN BOOT
+     ========================================================= */
+  function bootAll() {
+    initTopo();
+    initHeroReveal();
+    initHighlights();
+    initFeedback();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', bootAll, { once: true });
   } else {
-    boot();
+    bootAll();
   }
 })();

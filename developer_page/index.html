@@ -1,380 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lewis Hamilton — Scuderia Ferrari HP</title>
-  <meta name="description" content="Lewis Hamilton. Seven-time world champion. Scuderia Ferrari HP. Still I rise." />
-  <link rel="preconnect" href="https://storage.googleapis.com" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero — Portrait to 3D Reveal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="is-loading">
+<body>
+  <!-- Green Topographic Background -->
+  <canvas id="topo" aria-hidden="true"></canvas>
 
-  <!-- ============================================================
-       LoaderHelmetFill   brand="Lewis Hamilton"
-       maskSrc=".../helmet-mask.png"
-       ============================================================ -->
-  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
-    <div class="loader__inner">
-      <div class="loader__stage">
-        <div class="loader__helmet">
-          <div class="loader__fill" id="loaderFill"></div>
-          <div class="loader__gloss"></div>
-        </div>
+  <main class="page">
+    <section class="hero" id="hero" aria-label="Hero section">
+  <header class="hero__topbar">
+    <a class="hero__brand" href="#hero">
+      <span>SASHA DIVYANJALI</span>
+      <span>NIWARTHANA</span>
+    </a>
+
+    <div class="hero__center-tag" aria-hidden="true">44</div>
+
+    <div class="hero__actions">
+      <a class="hero__cta" href="#next-section">CONNECT TO WORK</a>
+      <button class="hero__menu-btn" type="button" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">01 / INTERACTIVE HERO</p>
+      <h1 class="hero__title">Shape Meets<br /><span>Dimension.</span></h1>
+      <p class="hero__sub">
+        Move your cursor across the portrait to reveal the 3D mesh underneath.
+      </p>
+    </div>
+
+    <!-- Dual-Layer Image Reveal Stage + Helmet/Visor Frame -->
+    <div class="reveal-stage" id="revealStage">
+      <!-- Bottom layer: 3D_hero.png -->
+      <img
+        class="reveal-layer reveal-layer--bottom"
+        id="bottomImg"
+        src="3D_hero.png"
+        alt="3D Hero Layer"
+      />
+
+      <!-- Top layer: portrait-2.png drawn on canvas so pointer erases/reveals smoothly -->
+      <canvas
+        class="reveal-layer reveal-layer--top"
+        id="revealCanvas"
+      ></canvas>
+
+      <!-- Helmet & Visor framing overlay -->
+      <div class="hero__helmet-overlay" id="heroHelmet" aria-hidden="true">
+        <div class="hero__helmet-shell"></div>
+        <div class="hero__helmet-visor"></div>
       </div>
-      <div class="loader__brand" id="loaderBrand">Lewis Hamilton</div>
-      <div class="loader__bar"><i id="loaderBar"></i></div>
-      <div class="loader__pct"><span id="loaderPct">0</span><small>%</small></div>
+
+      <div class="hero__rimlight" aria-hidden="true"></div>
     </div>
   </div>
 
-  <main id="app">
+  <!-- Bottom-Left Compact Card (matching 1.jpg) -->
+  <aside class="hero__card" id="heroCard" aria-label="Featured highlight">
+    <span class="hero__card-label">NEXT RACE</span>
+    <div class="hero__card-map">
+      <img
+        src="portrait-2.png"
+        alt="Highlight preview"
+        width="320"
+        height="200"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <h2 class="hero__card-title">BELGIAN GP</h2>
+    <div class="hero__card-num">44</div>
+    <p class="hero__card-sub">SCUDERIA FERRARI<br />SINCE 2025</p>
+  </aside>
 
-    <!-- ==========================================================
-         HeroPortraitHelmetZoom
-         ========================================================== -->
-    <section class="hero" id="hero"
-         data-webild-section="HeroPortraitHelmetZoom"
-         data-webild-section-id="HeroPortraitHelmetZoom-1"
-         data-section="hero">
+  <div class="hero__scroll-hint" aria-hidden="true">
+    <span>SCROLL</span>
+    <i class="hero__scroll-line"></i>
+  </div>
+</section>
 
-	<!-- Subtle track lines background -->
-	<svg class="hero__track-bg" viewBox="0 0 1200 700" aria-hidden="true">
-		<path d="M-60 180 C140 40, 320 90, 420 220 C520 350, 740 310, 860 150 C960 20, 1140 70, 1260 190" />
-		<path d="M-80 540 C160 640, 360 520, 520 420 C680 320, 920 460, 1260 360" />
-	</svg>
-
-	<!-- Top Header Bar -->
-	<header class="hero__topbar">
-		<a class="hero__brand" href="#hero">
-		<span>LEWIS</span>
-		<span>HAMILTON</span>
-		</a>
-
-		<div class="hero__num-top" aria-label="Driver number 44">44</div>
-
-		<div class="hero__actions">
-		<a class="hero__store-btn" href="#product" aria-label="Store">
-			<span class="hero__bag-icon" aria-hidden="true"></span>
-			<span>STORE</span>
-		</a>
-		<button class="hero__menu-btn" id="heroMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
-			<span></span>
-			<span></span>
-		</button>
-		</div>
-	</header>
-
-	<!-- Center Portrait + Helmet Visor Overlay -->
-	<div class="hero__media">
-		<div class="hero__parallax" id="heroParallax">
-		<img class="hero__portrait" id="heroPortrait"
-			src="https://storage.googleapis.com/webild/default/templates/racing-driver/driver-portrait-1600.webp"
-			alt="Lewis Hamilton portrait" width="1600" height="2000" decoding="async" />
-		<div class="hero__rimlight" aria-hidden="true"></div>
-		</div>
-
-		<!-- Helmet / Visor overlay over portrait -->
-		<div class="hero__helmet-overlay" id="heroHelmet" aria-hidden="true">
-		<div class="hero__helmet-shell"></div>
-		<div class="hero__helmet-visor"></div>
-		</div>
-	</div>
-
-	<!-- Bottom-Left Compact Next Race Card -->
-	<aside class="hero__card in" id="heroCard" aria-label="Next race">
-		<span class="hero__card-label">NEXT RACE</span>
-		<div class="hero__card-map">
-		<img src="https://storage.googleapis.com/webild/default/templates/racing-driver/circuit-spa.webp"
-			alt="Spa-Francorchamps circuit layout" width="320" height="200" loading="lazy" decoding="async" />
-		</div>
-		<h2 class="hero__card-title">BELGIAN GP</h2>
-		<div class="hero__card-num">44</div>
-		<p class="hero__card-sub">SCUDERIA FERRARI<br />SINCE 2025</p>
-	</aside>
-
-	</section>
-
-    <!-- ==========================================================
-         MetricsTrackDraw
-         ========================================================== -->
-    <section class="metrics" id="metrics"
-             data-webild-section="MetricsTrackDraw"
-             data-webild-section-id="MetricsTrackDraw-1"
-             data-section="metrics">
-      <div class="wrap">
-        <header class="metrics__head reveal">
-          <p class="eyebrow">Next race · Round 13</p>
-          <h2 class="h2">Spa <em>Francorchamps</em></h2>
-        </header>
-
-        <div class="metrics__grid">
-          <figure class="metrics__track reveal" id="trackFig" aria-label="Circuit map of Spa-Francorchamps">
-            <svg class="track" viewBox="0 0 420 360" role="img" aria-hidden="true">
-              <path class="track__glow"
-                    d="M40 200 C40 120 90 60 150 70 C200 78 210 130 250 140 C300 152 330 110 360 130 C395 155 380 210 340 230 C300 250 260 215 220 235 C180 255 150 300 100 290 C55 280 40 250 40 200 Z" />
-              <path class="track__line" id="trackLine"
-                    pathLength="1000"
-                    d="M40 200 C40 120 90 60 150 70 C200 78 210 130 250 140 C300 152 330 110 360 130 C395 155 380 210 340 230 C300 250 260 215 220 235 C180 255 150 300 100 290 C55 280 40 250 40 200 Z" />
-              <circle class="track__dot" r="5" cx="0" cy="0" />
-              <circle class="track__start" cx="40" cy="200" r="4" />
-            </svg>
-            <figcaption class="metrics__track-cap">Spa-Francorchamps · 7.004 km</figcaption>
-          </figure>
-
-          <div class="metrics__stats">
-            <div class="counter reveal" data-counter data-to="7.004" data-decimals="3">
-              <span class="counter__label">Distance</span>
-              <span class="counter__value"><b id="distanceNum">0.000</b><i>km</i></span>
-            </div>
-
-            <ul class="metric-list">
-              <li class="metric reveal">
-                <span class="metric__label">Turns</span>
-                <span class="metric__value">19</span>
-              </li>
-              <li class="metric reveal">
-                <span class="metric__label">Race laps</span>
-                <span class="metric__value">44</span>
-              </li>
-              <li class="metric reveal">
-                <span class="metric__label">Lap record</span>
-                <span class="metric__value">1:46.286</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         ProductCarAeroScroll
-         ========================================================== -->
-    <section class="product" id="product" data-scene
-             data-webild-section="ProductCarAeroScroll"
-             data-webild-section-id="ProductCarAeroScroll-1"
-             data-section="product">
-
-      <div class="product__backword" aria-hidden="true">44</div>
-
-      <!-- intro block -->
-      <div class="wrap product__hero">
-        <div class="product__hero-copy">
-          <p class="eyebrow reveal">The idea</p>
-          <h2 class="h2 reveal">Built for a new <em>era</em></h2>
-          <p class="lead reveal">
-            For 2026 Formula 1 rewrote the rulebook: smaller, lighter cars, wings that move,
-            and a power unit that is half electric. The SF-26 is Ferrari's answer.
-          </p>
-        </div>
-
-        <div class="product__hero-visual reveal" id="productHeroVisual">
-          <p class="product__kicker">SF-26</p>
-          <h3 class="product__display">Forty-four</h3>
-          <p class="product__desc">
-            Ferrari's 2026 challenger. New rules, a new power unit, and a seven-time
-            world champion in the cockpit.
-          </p>
-          <a class="btn" href="#aero">Where the air hits <i aria-hidden="true">→</i></a>
-        </div>
-      </div>
-
-      <!-- car media / model stage -->
-      <div class="product__stage" id="productStage">
-        <div class="product__stage-inner" id="productTilt">
-          <img class="product__car"
-               src="https://storage.googleapis.com/webild/default/templates/racing-driver/race-car-front-1600.webp"
-               alt="The SF-26 from the front" width="1600" height="900" loading="lazy" decoding="async" />
-          <div class="product__stage-grid" aria-hidden="true"></div>
-          <div class="product__stage-caption">
-            <span class="tag">In the tunnel</span>
-            <span class="credit">SF-26 model by vecarz (Sketchfab), CC BY-NC-SA 4.0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- stats -->
-      <div class="wrap product__stats-wrap">
-        <p class="eyebrow reveal">By the numbers</p>
-        <ul class="stat-grid">
-          <li class="stat reveal" data-counter data-to="1000" data-decimals="0">
-            <span class="stat__value"><b>1000</b><i>PS</i></span>
-            <span class="stat__label">Power</span>
-          </li>
-          <li class="stat reveal" data-counter data-to="2.6" data-decimals="1">
-            <span class="stat__value"><b>2.6</b><i>s</i></span>
-            <span class="stat__label">0–100 km/h</span>
-          </li>
-          <li class="stat reveal" data-counter data-to="350" data-decimals="0">
-            <span class="stat__value"><b>350</b><i>km/h</i></span>
-            <span class="stat__label">Top speed</span>
-          </li>
-          <li class="stat reveal" data-counter data-to="768" data-decimals="0">
-            <span class="stat__value"><b>768</b><i>kg</i></span>
-            <span class="stat__label">Minimum weight</span>
-          </li>
-          <li class="stat reveal" data-counter data-to="50" data-decimals="0">
-            <span class="stat__value"><b>50</b><i>%</i></span>
-            <span class="stat__label">Electric power</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- aero steps -->
-      <div class="wrap product__aero" id="aero">
-        <header class="product__aero-head reveal">
-          <p class="eyebrow">Aerodynamics</p>
-          <h2 class="h2">Where the air <em>hits</em></h2>
-        </header>
-
-        <ol class="steps">
-          <li class="step reveal" data-step="1">
-            <span class="step__num">01</span>
-            <div class="step__body">
-              <h3 class="step__title">Stagnation</h3>
-              <p class="step__desc">At the front wing the air stops dead. The highest pressure on the whole car.</p>
-            </div>
-            <span class="step__line" aria-hidden="true"></span>
-          </li>
-          <li class="step reveal" data-step="2">
-            <span class="step__num">02</span>
-            <div class="step__body">
-              <h3 class="step__title">Over the halo</h3>
-              <p class="step__desc">The flow speeds up over the cockpit and the airbox, feeding the engine and the rear of the car.</p>
-            </div>
-            <span class="step__line" aria-hidden="true"></span>
-          </li>
-          <li class="step reveal" data-step="3">
-            <span class="step__num">03</span>
-            <div class="step__body">
-              <h3 class="step__title">The rear wing</h3>
-              <p class="step__desc">In 2026 the wings move: closed for grip in the corners, open on the straights to shed drag.</p>
-            </div>
-            <span class="step__line" aria-hidden="true"></span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         GalleryScatterRun
-         ========================================================== -->
-    <section class="gallery" id="gallery" data-scene data-gallery
-             data-webild-section="GalleryScatterRun"
-             data-webild-section-id="GalleryScatterRun-1"
-             data-section="gallery">
-
-      <div class="wrap gallery__head">
-        <p class="eyebrow reveal">Off track</p>
-        <h2 class="h2 reveal">More from <em>Lewis</em></h2>
-      </div>
-
-      <div class="gallery__scatter" id="galleryScatter">
-        <figure class="tile tile--1" data-scatter data-speed="0.12">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/paddock-walk-1600.webp"
-                 alt="Lewis Hamilton walking through the paddock" loading="lazy" decoding="async" />
-            <figcaption>Paddock</figcaption>
-          </div>
-        </figure>
-        <figure class="tile tile--2" data-scatter data-speed="0.26">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/gala-tuxedo-1600.webp"
-                 alt="Lewis Hamilton in a tuxedo" loading="lazy" decoding="async" />
-            <figcaption>Gala night</figcaption>
-          </div>
-        </figure>
-        <figure class="tile tile--3" data-scatter data-speed="0.06">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/pit-wall-race-suit-1600.webp"
-                 alt="Lewis Hamilton on the pit wall in his Ferrari race suit" loading="lazy" decoding="async" />
-            <figcaption>Pit wall</figcaption>
-          </div>
-        </figure>
-        <figure class="tile tile--4" data-scatter data-speed="0.2">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/leather-coat-editorial-1600.webp"
-                 alt="Lewis Hamilton in a leather coat" loading="lazy" decoding="async" />
-            <figcaption>Editorial</figcaption>
-          </div>
-        </figure>
-        <figure class="tile tile--5" data-scatter data-speed="0.32">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/team-garage-1600.webp"
-                 alt="Lewis Hamilton in the Ferrari garage" loading="lazy" decoding="async" />
-            <figcaption>Maranello</figcaption>
-          </div>
-        </figure>
-        <figure class="tile tile--6" data-scatter data-speed="0.16">
-          <div class="tile__in reveal">
-            <img src="https://storage.googleapis.com/webild/default/templates/racing-driver/training-session-1600.webp"
-                 alt="Lewis Hamilton training" loading="lazy" decoding="async" />
-            <figcaption>Training</figcaption>
-          </div>
-        </figure>
-      </div>
-
-      <div class="gallery__quote-wrap">
-        <blockquote class="gallery__quote reveal">
-          <p>Still I <em>rise</em>.</p>
-          <p>Every <em>season</em>, every race,</p>
-          <p>a little <em>further</em>.</p>
-        </blockquote>
-        <a class="btn btn--ghost reveal" href="#social">View off track <i aria-hidden="true">→</i></a>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         SocialProofBrushMarquee
-         ========================================================== -->
-    <section class="proof" id="social-proof"
-             data-webild-section="SocialProofBrushMarquee"
-             data-webild-section-id="SocialProofBrushMarquee-1"
-             data-section="social-proof">
-      <div class="wrap proof__head">
-        <span class="proof__brush reveal" aria-hidden="true">Collabs</span>
-        <h2 class="h2 reveal">Partners <em>&amp;campaigns</em></h2>
-        <p class="lead reveal">
-          Lewis works with partners who share his drive for performance, craft and change,
-          on the track and far beyond it.
-        </p>
-      </div>
-
-      <div class="marquee" id="marquee" aria-label="Partners">
-        <div class="marquee__track" id="marqueeTrack"><!-- injected + cloned by app.js --></div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         SocialFeedFan
-         ========================================================== -->
-    <section class="social" id="social"
-             data-webild-section="SocialFeedFan"
-             data-webild-section-id="SocialFeedFan-1"
-             data-section="social">
-      <div class="wrap social__head">
-        <span class="social__badge reveal">44</span>
-        <h2 class="h2 reveal">What's up <em>on socials</em></h2>
-      </div>
-
-      <div class="social__fan" id="socialFan"><!-- injected by app.js --></div>
-
-      <div class="wrap social__foot">
-        <p class="lead reveal">Follow Lewis on social media</p>
-        <ul class="social__links reveal">
-          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a></li>
-          <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-          <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <span>Lewis Hamilton · 44</span>
-      <span>Scuderia Ferrari HP</span>
-    </footer>
+<section class="below" id="next-section">
+  <h2>Next Section</h2>
+  <p>Scroll works smoothly across the page.</p>
+</section>
   </main>
+
+  <!-- ==========================================================
+         SECTION 2: HIGHLIGHT 3D MODELS & VIDEO EDITS
+         ========================================================== -->
+    <section class="highlights" id="highlights" aria-label="Highlight 3D models and video edits">
+      <div class="highlights__wrap">
+        <header class="highlights__head reveal-up">
+          <div>
+            <p class="highlights__eyebrow">02 / SELECTED WORK</p>
+            <h2 class="highlights__title">3D Models &amp; <span>Video Edits</span></h2>
+          </div>
+
+          <div class="highlights__filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="3d" role="tab" aria-selected="false">3D Models</button>
+            <button class="filter-btn" type="button" data-filter="video" role="tab" aria-selected="false">Video Edits</button>
+          </div>
+        </header>
+
+        <div class="highlights__grid" id="highlightsGrid">
+          <!-- 3D Model Card 1 -->
+          <article class="work-card reveal-up" data-category="3d">
+            <div class="work-card__media">
+              <img src="3D_hero.png" alt="Character 3D Mesh Model" loading="lazy" />
+              <span class="work-card__badge">3D MODEL</span>
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Cyber Portrait Mesh</h3>
+              <p class="work-card__meta">Blender · Wireframe &amp; Sculpt</p>
+              <a class="work-card__link" href="#highlights">Inspect Model →</a>
+            </div>
+          </article>
+
+          <!-- Video Edit Card 1 -->
+          <article class="work-card work-card--video reveal-up" data-category="video">
+            <div class="work-card__media">
+              <!-- Replace poster / src with your own video file -->
+              <img src="portrait-2.png" alt="Showreel Video Edit" loading="lazy" />
+              <span class="work-card__badge work-card__badge--video">VIDEO EDIT</span>
+              <span class="work-card__play" aria-hidden="true">▶</span>
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Visual Reel 2026</h3>
+              <p class="work-card__meta">After Effects · Masks &amp; Motion</p>
+              <a class="work-card__link" href="#highlights">Watch Edit →</a>
+            </div>
+          </article>
+
+          <!-- 3D Model Card 2 -->
+          <article class="work-card reveal-up" data-category="3d">
+            <div class="work-card__media">
+              <img src="3D_hero.png" alt="Hard Surface 3D Model" loading="lazy" />
+              <span class="work-card__badge">3D MODEL</span>
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Hard-Surface Concept</h3>
+              <p class="work-card__meta">3D Render · Topology Study</p>
+              <a class="work-card__link" href="#highlights">Inspect Model →</a>
+            </div>
+          </article>
+
+          <!-- Video Edit Card 2 -->
+          <article class="work-card work-card--video reveal-up" data-category="video">
+            <div class="work-card__media">
+              <img src="portrait-2.png" alt="Cinematic Color Grade Edit" loading="lazy" />
+              <span class="work-card__badge work-card__badge--video">VIDEO EDIT</span>
+              <span class="work-card__play" aria-hidden="true">▶</span>
+            </div>
+            <div class="work-card__body">
+              <h3 class="work-card__title">Rhythm Cut &amp; FX</h3>
+              <p class="work-card__meta">Speed Ramp · Transitions</p>
+              <a class="work-card__link" href="#highlights">Watch Edit →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3: EDUCATION & EXPERIENCE
+         ========================================================== -->
+    <section class="edu-exp" id="education-experience" aria-label="Education and experience">
+      <div class="edu-exp__wrap">
+        <header class="edu-exp__head reveal-up">
+          <p class="edu-exp__eyebrow">03 / BACKGROUND</p>
+          <h2 class="edu-exp__title">Education &amp; <span>Experience</span></h2>
+        </header>
+
+        <div class="edu-exp__grid">
+          <!-- Education Column -->
+          <div class="edu-exp__col reveal-up">
+            <h3 class="edu-exp__col-title">Education</h3>
+
+            <ol class="timeline">
+              <li class="timeline__item reveal-up">
+                <span class="timeline__period">2023 — PRESENT</span>
+                <h4 class="timeline__role">B.Sc. / Degree or Diploma Title</h4>
+                <p class="timeline__place">University / Institute Name</p>
+                <p class="timeline__desc">
+                  Focused on interactive media, 3D design, creative coding, and visual storytelling.
+                </p>
+              </li>
+
+              <li class="timeline__item reveal-up">
+                <span class="timeline__period">2020 — 2022</span>
+                <h4 class="timeline__role">Higher / Secondary Qualification</h4>
+                <p class="timeline__place">School / Academy Name</p>
+                <p class="timeline__desc">
+                  Built foundations in digital art, visual composition, and foundational computing.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Experience Column -->
+          <div class="edu-exp__col reveal-up">
+            <h3 class="edu-exp__col-title">Experience</h3>
+
+            <ol class="timeline">
+              <li class="timeline__item reveal-up">
+                <span class="timeline__period">2024 — PRESENT</span>
+                <h4 class="timeline__role">3D Artist &amp; Video Editor</h4>
+                <p class="timeline__place">Freelance / Studio Work</p>
+                <p class="timeline__desc">
+                  Crafting 3D renders, motion cuts, transitions, and interactive web visuals.
+                </p>
+              </li>
+
+              <li class="timeline__item reveal-up">
+                <span class="timeline__period">2022 — 2024</span>
+                <h4 class="timeline__role">Creative &amp; Visual Designer</h4>
+                <p class="timeline__place">Projects &amp; Collaborations</p>
+                <p class="timeline__desc">
+                  Produced custom visual edits, promotional graphics, and animated showcase pieces.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4: CLIENT FEEDBACK & FORM
+         ========================================================== -->
+    <section class="feedback" id="feedback" aria-label="Client feedback and submission form">
+      <div class="feedback__wrap">
+        <header class="feedback__head reveal-up">
+          <p class="feedback__eyebrow">04 / FEEDBACK</p>
+          <h2 class="feedback__title">What People <span>Say</span></h2>
+        </header>
+
+        <!-- Part 1: Existing Feedback Cards -->
+        <div class="feedback__grid" id="feedbackGrid">
+          <article class="fb-card reveal-up">
+            <div class="fb-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="fb-card__quote">
+              "The 3D portrait reveal and motion transitions turned out way smoother than I expected. Super clean work and fast delivery."
+            </p>
+            <div class="fb-card__author">
+              <strong class="fb-card__name">Kasun Perera</strong>
+              <span class="fb-card__role">Creative Director</span>
+            </div>
+          </article>
+
+          <article class="fb-card reveal-up">
+            <div class="fb-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="fb-card__quote">
+              "Amazing eye for detail on the video edits and pacing. Every frame feels intentional and polished."
+            </p>
+            <div class="fb-card__author">
+              <strong class="fb-card__name">Nadeesha Silva</strong>
+              <span class="fb-card__role">Content Creator</span>
+            </div>
+          </article>
+
+          <article class="fb-card reveal-up">
+            <div class="fb-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="fb-card__quote">
+              "Reliable, creative, and easy to communicate with. Really brought our visual concept to life."
+            </p>
+            <div class="fb-card__author">
+              <strong class="fb-card__name">Ravindu Jayawardena</strong>
+              <span class="fb-card__role">Game Developer</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part 2: Feedback Submission Form -->
+        <div class="feedback__form-wrap reveal-up">
+          <div class="feedback__form-head">
+            <h3 class="feedback__form-title">Leave Your Feedback</h3>
+            <p class="feedback__form-sub">Worked together? Share a quick review below.</p>
+          </div>
+
+          <form class="fb-form" id="feedbackForm">
+            <div class="fb-form__row">
+              <div class="fb-field">
+                <label for="fbName">Your Name</label>
+                <input id="fbName" name="name" type="text" placeholder="e.g. Amal Fernando" required />
+              </div>
+
+              <div class="fb-field">
+                <label for="fbRole">Role / Project (Optional)</label>
+                <input id="fbRole" name="role" type="text" placeholder="e.g. 3D Client, Video Edit" />
+              </div>
+            </div>
+
+            <div class="fb-field">
+              <label for="fbRating">Rating</label>
+              <select id="fbRating" name="rating">
+                <option value="5">★★★★★ (5 / 5)</option>
+                <option value="4">★★★★☆ (4 / 5)</option>
+                <option value="3">★★★☆☆ (3 / 5)</option>
+                <option value="2">★★☆☆☆ (2 / 5)</option>
+                <option value="1">★☆☆☆☆ (1 / 5)</option>
+              </select>
+            </div>
+
+            <div class="fb-field">
+              <label for="fbMessage">Your Feedback</label>
+              <textarea id="fbMessage" name="message" rows="4" placeholder="Write your thoughts..." required></textarea>
+            </div>
+
+            <div class="fb-form__actions">
+              <button class="fb-submit" type="submit">Submit Feedback →</button>
+              <span class="fb-status" id="fbStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
 
   <script src="script.js"></script>
 </body>
