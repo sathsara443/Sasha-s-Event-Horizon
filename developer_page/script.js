@@ -174,3 +174,67 @@ revealWrap?.addEventListener('pointerleave', () => {
   topImg?.style.setProperty('--r', '0px');
   bottomImg?.style.setProperty('--r', '0px');
 });
+
+/* ====== SECTION 1: HERO AREA - scroll with drawing signature ========================================================= */
+(() => {
+  const track = document.getElementById('heroScrollTrack');
+  const heroCard = document.getElementById('hero');
+  const marqueeWrap = document.querySelector('.hero-bg-marquee');
+  const marqueeTop = document.getElementById('marqueeTop');
+  const marqueeBottom = document.getElementById('marqueeBottom');
+  const signature = document.getElementById('heroSignature');
+
+  if (!track || !heroCard) return;
+
+  let ticking = false;
+
+  function updateScrollAnimation() {
+    const rect = track.getBoundingClientRect();
+    const scrollable = track.offsetHeight - window.innerHeight;
+    const progress = scrollable > 0
+      ? Math.min(Math.max(-rect.top / scrollable, 0), 1)
+      : 0;
+
+    // 1. Hero section -> Card scale down (0 -> 0.55 progress)
+    const cardP = Math.min(progress / 0.55, 1);
+    const easedCard = 1 - Math.pow(1 - cardP, 3);
+    const scale = 1 - easedCard * 0.42; // 1.0 -> 0.58
+    const radius = easedCard * 28;      // 0px -> 28px
+
+    heroCard.style.transform = `scale(${scale})`;
+    heroCard.style.borderRadius = `${radius}px`;
+    heroCard.style.borderColor = `rgba(56, 232, 255, ${easedCard * 0.28})`;
+    heroCard.style.boxShadow = easedCard > 0.02
+      ? `0 25px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(29, 140, 248, ${easedCard * 0.22})`
+      : 'none';
+
+    // 2. Background text fade & move opposite ways
+    if (marqueeWrap && marqueeTop && marqueeBottom) {
+      marqueeWrap.style.opacity = Math.min(progress * 2.5, 1);
+      const shift = progress * 35; // percentage move
+      marqueeTop.style.transform = `translateX(${-10 + shift}%)`;
+      marqueeBottom.style.transform = `translateX(${10 - shift}%)`;
+    }
+
+    // 3. Signature PNG left-to-right reveal (0.3 -> 0.9 progress)
+    if (signature) {
+      const sigP = Math.min(Math.max((progress - 0.3) / 0.6, 0), 1);
+      const hideRight = (1 - sigP) * 100;
+      signature.style.clipPath = `inset(0 ${hideRight}% 0 0)`;
+      signature.style.opacity = sigP > 0 ? 1 : 0;
+      signature.style.transform = `translateY(${(1 - sigP) * 16}px)`;
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScrollAnimation);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateScrollAnimation, { passive: true });
+  updateScrollAnimation();
+})();

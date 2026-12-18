@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@700;800&display=swap');
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -7,7 +9,7 @@ html, body {
   padding: 0;
   width: 100%;
   background: #070709;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* =========================================================
@@ -33,6 +35,118 @@ html, body {
   display: block;
   z-index: 0;
   pointer-events: none;
+}
+
+.brand-name {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  line-height: 0.95;
+  text-transform: uppercase;
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  z-index: 1000;
+}
+
+.brand-name .first-name {
+  font-family: 'lobster two', serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+}
+
+.brand-name .last-name {
+  font-family: 'Libre Caslon Condensed', cursive;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-business {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 1000;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  color: #f4fbff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  background: linear-gradient(135deg, #0b3c78 0%, #1d8cf8 48%, #38e8ff 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  border: 1px solid rgba(125, 235, 255, 0.55);
+  box-shadow:
+    0 0 18px rgba(29, 140, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.25s ease,
+    background-position 0.55s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Hover කරද්දී යන luminous light sweep එක */
+.btn-business::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-business:hover,
+.btn-business:focus-visible {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  border-color: rgba(210, 250, 255, 0.9);
+  box-shadow:
+    0 0 28px rgba(56, 232, 255, 0.72),
+    0 0 52px rgba(29, 140, 248, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  outline: none;
+}
+
+.btn-business:hover::before,
+.btn-business:focus-visible::before {
+  transform: translateX(130%);
+}
+
+.btn-business:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-business__icon {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.btn-business:hover .btn-business__icon {
+  transform: translate(2px, -2px);
 }
 
 .hero__reveal-img-wrap {
@@ -99,12 +213,99 @@ html, body {
   transition: opacity 0.2s ease;
 }
 
+.hero-scroll-track {
+  position: relative;
+  height: 220vh; /* scroll දුර — තව slow කරන්න 260vh වගේ දාන්න */
+  background: #070709;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #070709;
+}
+
+/* පිටිපස්සෙන් යන text rows */
+.hero-bg-marquee {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+.marquee-row {
+  white-space: nowrap;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+
+.marquee-row--blue {
+  color: transparent;
+  -webkit-text-stroke: 2px #1d8cf8;
+  text-shadow: 0 0 28px rgba(56, 232, 255, 0.35);
+}
+
+.marquee-row--light {
+  color: #38e8ff;
+  opacity: 0.85;
+  text-shadow: 0 0 32px rgba(29, 140, 248, 0.45);
+}
+
+/* Card එකක් වෙන්න ready කරන hero */
+.hero-stage .hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  z-index: 2;
+  transform-origin: center center;
+  will-change: transform, border-radius, box-shadow;
+  border: 1px solid transparent;
+}
+
+/* Signature PNG එක */
+.hero-signature {
+  position: absolute;
+  z-index: 10;
+  width: min(560px, 78vw);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 18px rgba(56, 232, 255, 0.55));
+  clip-path: inset(0 100% 0 0); /* මුලින් හැංගිලා තියෙන්න */
+  will-change: clip-path, opacity, transform;
+}
+
 /* ==================================================================================================================================================================================================================================== */
 @media (max-width: 1024px) {
   /* =========================================================
    SECTION 1: HERO AREA -TABLET
    ========================================================= */
-  .hero__reveal-img-wrap {
+  .btn-business {
+    width: fit-content;
+    margin: 8px auto 0;
+    padding: 15px 15px;
+    font-size: 15px;
+    letter-spacing: 0.7px;
+  }
+  
+   .hero__reveal-img-wrap {
     width: min(500px, 78vw);  
   }
 
@@ -120,6 +321,17 @@ html, body {
   /* =========================================================
    SECTION 1: HERO AREA - MOBILE
    ========================================================= */
+  .btn-business {
+    top: -200px;
+    right: auto;
+    position: relative;
+    width: fit-content;
+    margin: 8px auto 0;
+    padding: 15px 15px;
+    font-size: 15px;
+    letter-spacing: 0.7px;
+  }
+  
   .hero__reveal-img-wrap {
     width: min(490px, 88vw);
   }
