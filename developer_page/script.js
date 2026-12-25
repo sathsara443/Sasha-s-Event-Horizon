@@ -175,8 +175,7 @@ revealWrap?.addEventListener('pointerleave', () => {
   bottomImg?.style.setProperty('--r', '0px');
 });
 
-/* ====== SECTION 1: HERO AREA - scroll with drawing signature ========================================================= */
-(() => {
+/* ====== SECTION 1: HERO AREA - scroll with drawing signature ========================================================= */(() => {
   const track = document.getElementById('heroScrollTrack');
   const heroCard = document.getElementById('hero');
   const marqueeWrap = document.querySelector('.hero-bg-marquee');
@@ -238,3 +237,112 @@ revealWrap?.addEventListener('pointerleave', () => {
   window.addEventListener('resize', updateScrollAnimation, { passive: true });
   updateScrollAnimation();
 })();
+
+/* ====== SECTION 3: HIGHLIGHT AREA & GOOGLE SHEET LINK ========================================================= */
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby4XF8EHG1mSqJlVKS_SC6xeKSC_24E8UIJjh4maiTC5fM-8HmuYDHbl0Soq9Ky7L0S/exec";
+const INITIAL_LIMIT = 8;
+
+let allItems = [];
+let showingAll = false;
+let selectedIndex = null;
+
+const container = document.getElementById("cardsContainer");
+const seeMoreBtn = document.getElementById("seeMoreBtn");
+
+function createCard(item, index) {
+  const card = document.createElement("article");
+  card.className = "model-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-pressed", String(selectedIndex === index));
+
+  if (selectedIndex === index) {
+    card.classList.add("is-selected");
+  }
+
+  const content = document.createElement("div");
+  content.className = "card-content";
+
+  const title = document.createElement("h3");
+  title.className = "card-title";
+  title.textContent = item.title || "Untitled";
+
+  const desc = document.createElement("p");
+  desc.className = "card-desc";
+  desc.textContent = item.description || "";
+
+  const date = document.createElement("span");
+  date.className = "card-date";
+  date.textContent = item.date || "";
+
+  content.append(title, desc, date);
+
+  const imgWrap = document.createElement("div");
+  imgWrap.className = "card-image-wrap";
+
+  const img = document.createElement("img");
+  img.src = item.image || "";
+  img.alt = item.title || "3D Model";
+  img.loading = "lazy";
+
+  imgWrap.appendChild(img);
+  card.append(content, imgWrap);
+
+  const selectCard = () => {
+    selectedIndex = selectedIndex === index ? null : index;
+    renderCards();
+  };
+
+  card.addEventListener("click", selectCard);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectCard();
+    }
+  });
+
+  return card;
+}
+
+function renderCards() {
+  if (!container) return;
+  container.innerHTML = "";
+
+  if (!allItems.length) {
+    container.innerHTML = `<p class="status-text">තවම models නැහැ.</p>`;
+    if (seeMoreBtn) seeMoreBtn.style.display = "none";
+    return;
+  }
+
+  const list = showingAll ? allItems : allItems.slice(0, INITIAL_LIMIT);
+  list.forEach((item, index) => container.appendChild(createCard(item, index)));
+
+  if (seeMoreBtn) {
+    seeMoreBtn.style.display = allItems.length > INITIAL_LIMIT ? "inline-block" : "none";
+    seeMoreBtn.textContent = showingAll ? "Show Less" : "See More";
+  }
+}
+
+seeMoreBtn?.addEventListener("click", () => {
+  showingAll = !showingAll;
+  renderCards();
+});
+
+async function loadModelsFromSheet() {
+  if (!container) return;
+
+  try {
+    const res = await fetch(WEB_APP_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    allItems = Array.isArray(data) ? data : [];
+    selectedIndex = null;
+    renderCards();
+  } catch (err) {
+    container.innerHTML = `<p class="status-text">Data load කරන්න බැරි වුණා.</p>`;
+    console.error(err);
+  }
+}
+
+loadModelsFromSheet();
+
